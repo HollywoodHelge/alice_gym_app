@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Recomp Plan" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <title>12W Body Recomposition — Gym App</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1619,7 +1619,7 @@
         mini: 'Upper/Po',
         isMainWorkout: true,
         title: 'C · Studio: Rücken, Schultern & Po',
-        subtitle: 'Rücken, Schultern, 2. Quad-Reiz & Po (20 Sätze · ~55 Min.)',
+        subtitle: 'Rücken, Schultern, 2. Quad-Reiz & Po (21 Sätze · ~55 Min.)',
         exercises: [
           { id: 'c1', svg: 'warmup_run_shoulder', cat: 'Warm-up', name: 'Warm-up: Rudern / Laufen + Band Pull-Aparts', sets: 1, deloadSets: 1, target: '5–8 Min. locker', weight: '', noWeight: true, rest: 45, focus: 'Puls & Schulter-Aktivierung', cue: '5 Min. locker rudern/laufen + 2 lockere Sätze Schulter-Aktivierung vor dem Oberkörper-Training.' },
           { id: 'c2', svg: 'lat_pulldown', cat: 'Rücken Breite', name: 'Lat Pulldown (schulterbreit / leicht weit)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '30 kg', rest: 90, focus: 'Latissimus (schmale Taillen-Optik), Bizeps', cue: 'Brust stolz, Ellenbogen senkrecht nach unten zur Hüfte ziehen, oben voll in die Dehnung gehen.' },
@@ -1790,11 +1790,23 @@
       if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (e) {} }
     }
 
+    let sharedAudioCtx = null;
+    function getAudioCtx() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') {
+        sharedAudioCtx = new Ctx();
+      }
+      if (sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      return sharedAudioCtx;
+    }
+
     function playDoneBeep() {
       try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        const ctx = new Ctx();
+        const ctx = getAudioCtx();
+        if (!ctx) return;
         [0, 0.22].forEach((offset, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -1861,6 +1873,7 @@
 
     function startTimer(seconds) {
       if (!seconds || seconds <= 0) return;
+      try { getAudioCtx(); } catch (e) {}
       timerTotal = seconds;
       timerEndTs = Date.now() + seconds * 1000;
       clearInterval(timerInterval);
@@ -1883,6 +1896,17 @@
       updateTimerUI();
     }
 
+    function getWeightStepForExercise(ex, currentStr) {
+      const s = (currentStr || ex?.weight || '').trim();
+      const isDumbbell = /^2\s*[×x]/i.test(s);
+      if (isDumbbell) {
+        const matches = [...s.matchAll(/(\d+(?:[.,]\d+)?)/g)];
+        const val = matches.length ? parseFloat(matches[matches.length - 1][0].replace(',', '.')) : 0;
+        if (val <= 10) return 1;
+      }
+      return 2.5;
+    }
+
     function adjustWeightString(str, delta) {
       const s = (str || '').trim();
       if (!s || s === '—') return `${String(Math.max(0, delta)).replace('.', ',')} kg`;
@@ -1892,23 +1916,27 @@
       const rawNum = targetMatch[0];
       const val = parseFloat(rawNum.replace(',', '.'));
       const newVal = Math.max(0, Math.round((val + delta) * 10) / 10);
+      if (newVal === 0 && /^Eigengewicht\s*\+/i.test(s)) return 'Eigengewicht';
       const formatted = Number.isInteger(newVal) ? String(newVal) : String(newVal).replace('.', ',');
       return s.slice(0, targetMatch.index) + formatted + s.slice(targetMatch.index + rawNum.length);
     }
 
-    function setWeekNumber(newWeek) {
+    function setWeekNumber(newWeek, { silentToast = false } = {}) {
       const clamped = Math.min(12, Math.max(1, newWeek));
       const prevWeek = state.currentWeek;
       state.currentWeek = clamped;
+      let autoMsg = '';
       if (clamped === 8 && prevWeek !== 8) {
         state.deloadMode = true;
-        showToast('🧘 Woche 8: Deload-Modus automatisch aktiviert');
+        autoMsg = '🧘 Woche 8 gestartet — Deload-Modus automatisch aktiv!';
       } else if (prevWeek === 8 && clamped !== 8 && state.deloadMode) {
         state.deloadMode = false;
-        showToast(`🔥 Woche ${clamped}: Reguläres Volumen aktiv`);
+        autoMsg = `🔥 Woche ${clamped} gestartet — reguläres Volumen aktiv!`;
       }
+      if (!silentToast && autoMsg) showToast(autoMsg);
       saveState();
       renderAll();
+      return autoMsg;
     }
 
     function applyTheme() {
@@ -2018,7 +2046,12 @@
         wtControls.style.display = 'none';
       } else {
         wtControls.style.display = '';
-        document.getElementById('wtInput').value = state.weights[ex.id] ?? ex.weight;
+        const curWt = state.weights[ex.id] ?? ex.weight;
+        const step = getWeightStepForExercise(ex, curWt);
+        const stepStr = String(step).replace('.', ',');
+        document.getElementById('wtMinus').textContent = `−${stepStr}`;
+        document.getElementById('wtPlus').textContent = `+${stepStr}`;
+        document.getElementById('wtInput').value = curWt;
       }
 
       // Sets
@@ -2041,6 +2074,10 @@
           setsArr[0] = full[0];
           vibrate(25);
           if (setsArr[0] && state.autoTimer && ex.rest > 0) startTimer(ex.rest);
+          if (setsArr[0] && countDayProgress(day).isComplete) {
+            vibrate([40, 40, 80]);
+            showToast(`🔥 ${day.mini}-Einheit komplett erfüllt!`);
+          }
           saveState();
           renderAll();
         });
@@ -2178,13 +2215,22 @@
 
         const info = document.createElement('div');
         info.className = 'compact-info';
-        info.innerHTML = `
-          <div class="compact-name">${ex.name}</div>
-          <div class="compact-sub">
-            <span class="mini-tag">${getEffectiveTarget(ex)}</span>
-            ${ex.noWeight ? '' : `<span>${state.weights[ex.id] ?? ex.weight}</span>`}
-          </div>
-        `;
+        const nameEl = document.createElement('div');
+        nameEl.className = 'compact-name';
+        nameEl.textContent = ex.name;
+        const subEl = document.createElement('div');
+        subEl.className = 'compact-sub';
+        const tagEl = document.createElement('span');
+        tagEl.className = 'mini-tag';
+        tagEl.textContent = getEffectiveTarget(ex);
+        subEl.appendChild(tagEl);
+        if (!ex.noWeight) {
+          const wtSpan = document.createElement('span');
+          wtSpan.textContent = state.weights[ex.id] ?? ex.weight;
+          subEl.appendChild(wtSpan);
+        }
+        info.appendChild(nameEl);
+        info.appendChild(subEl);
 
         const chk = document.createElement('button');
         chk.type = 'button';
@@ -2278,7 +2324,9 @@
       document.getElementById('wtMinus').addEventListener('click', () => {
         const ex = getCurrentEx();
         if (ex.noWeight) return;
-        state.weights[ex.id] = adjustWeightString(state.weights[ex.id] ?? ex.weight, -2.5);
+        const curWt = state.weights[ex.id] ?? ex.weight;
+        const step = getWeightStepForExercise(ex, curWt);
+        state.weights[ex.id] = adjustWeightString(curWt, -step);
         vibrate(15);
         saveState();
         renderAll();
@@ -2286,7 +2334,9 @@
       document.getElementById('wtPlus').addEventListener('click', () => {
         const ex = getCurrentEx();
         if (ex.noWeight) return;
-        state.weights[ex.id] = adjustWeightString(state.weights[ex.id] ?? ex.weight, 2.5);
+        const curWt = state.weights[ex.id] ?? ex.weight;
+        const step = getWeightStepForExercise(ex, curWt);
+        state.weights[ex.id] = adjustWeightString(curWt, step);
         vibrate(15);
         saveState();
         renderAll();
@@ -2402,8 +2452,8 @@
           DEFAULT_PLAN.forEach(d => d.exercises.forEach(ex => { state.setsDone[ex.id] = Array(ex.sets).fill(false); }));
           state.activeExerciseByDay = DEFAULT_PLAN.map(() => 0);
           state.activeDayIndex = 0;
-          setWeekNumber(nextW);
-          showToast(`Woche ${state.currentWeek} gestartet 💪`);
+          const autoMsg = setWeekNumber(nextW, { silentToast: true });
+          showToast(autoMsg || `Woche ${state.currentWeek} gestartet 💪`);
         });
       });
 
