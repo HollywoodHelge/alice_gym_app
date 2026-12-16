@@ -1,0 +1,2467 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090B" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Recomp Plan" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>12W Body Recomposition — Gym App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Concrete, Chalk & Competition Orange (Light) */
+      --bg: #ECEAE4;
+      --surface: #F9F8F5;
+      --surface-alt: #E2DFD6;
+      --border: #CFCBC0;
+      --text: #111114;
+      --text-muted: #565660;
+      --petrol: #E63B00;
+      --petrol-soft: #FFE4D6;
+      --petrol-soft-text: #B52B00;
+      --green: #15803D;
+      --green-soft: #DCFCE7;
+      --amber: #C25900;
+      --amber-soft: #FEF3C7;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --shadow: 0 8px 24px rgba(17, 17, 20, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --svg-body: #141417;
+      --svg-equip: #7A7A86;
+      --svg-accent: #E63B00;
+      --svg-arrow: #141417;
+    }
+
+    [data-theme="dark"] {
+      /* Raw Iron, Rubber Floor, Competition Orange & Acid Volt (Dark) */
+      --bg: #09090B;
+      --surface: #131317;
+      --surface-alt: #1C1C22;
+      --border: #2C2C35;
+      --text: #F4F4F0;
+      --text-muted: #92929F;
+      --petrol: #FF4D00;
+      --petrol-soft: #2D150B;
+      --petrol-soft-text: #FF7D45;
+      --green: #B8FF2C;
+      --green-soft: #16240B;
+      --amber: #FFB800;
+      --amber-soft: #2E2208;
+      --danger: #FF453A;
+      --danger-soft: #311214;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      --svg-body: #F2F2EE;
+      --svg-equip: #6E6E7C;
+      --svg-accent: #FF550D;
+      --svg-arrow: #B8FF2C;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overscroll-behavior-y: none;
+      min-height: 100dvh;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: calc(134px + var(--safe-bottom));
+    }
+
+    /* SLIM TOP BAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 10px 14px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .topbar-title-wrap {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .top-badge.pending { background: var(--amber-soft); color: var(--amber); }
+    .top-badge.done { background: var(--green-soft); color: var(--green); }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    /* COMPACT DAY PILLS */
+    .day-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .day-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 6px 2px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+
+    .day-pill .d-short { font-size: 11.5px; font-weight: 800; color: var(--text); }
+    .day-pill .d-sub { font-size: 9px; font-weight: 600; }
+    .day-pill .d-bar { width: 18px; height: 3px; border-radius: 99px; background: var(--border); }
+    .day-pill.done .d-bar { background: var(--green); }
+    .day-pill.partial .d-bar { background: var(--amber); }
+
+    .day-pill.active {
+      background: var(--petrol);
+      border-color: var(--petrol);
+      color: rgba(255,255,255,0.88);
+    }
+    [data-theme="dark"] .day-pill.active { color: #09090B; }
+    .day-pill.active .d-short { color: #FFFFFF; }
+    [data-theme="dark"] .day-pill.active .d-short { color: #09090B; }
+    .day-pill.active .d-bar { background: rgba(255,255,255,0.65); }
+    [data-theme="dark"] .day-pill.active .d-bar { background: rgba(9,9,11,0.45); }
+    .day-pill.active.done .d-bar { background: #B8FF2C; }
+    [data-theme="dark"] .day-pill.active.done .d-bar { background: #09090B; }
+
+    /* MAIN CONTENT */
+    .main-content {
+      padding: 12px 14px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .view { display: none; flex-direction: column; gap: 10px; }
+    .view.active { display: flex; }
+
+    
+    /* DELOAD BANNER (only visible when Deload Mode ON) */
+    .deload-banner {
+      display: none;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+    .deload-banner.active { display: block; }
+
+    /* STEPPER STRIP */
+    .stepper-strip {
+      display: flex;
+      gap: 5px;
+    }
+
+    .step-chip {
+      flex: 1;
+      height: 26px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+    }
+    .step-chip.done { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .step-chip.current { background: var(--petrol); border-color: var(--petrol); color: #FFFFFF; }
+    [data-theme="dark"] .step-chip.current { color: #09090B; }
+
+    /* HERO FOCUS CARD */
+    .focus-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s ease;
+    }
+    .focus-card.card-done { border-color: var(--green); }
+
+    .focus-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-badge {
+      background: var(--petrol-soft);
+      color: var(--petrol-soft-text);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 7px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .ex-counter {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* EXERCISE ILLUSTRATION STAGE */
+    .visual-stage {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .visual-stage svg {
+      width: 100%;
+      max-width: 240px;
+      height: 112px;
+      display: block;
+    }
+
+    .cue-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.35;
+      padding: 2px 6px;
+    }
+
+    .cue-pill strong {
+      color: var(--text);
+    }
+
+    .ex-title {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .ex-focus-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: -6px;
+    }
+
+    .target-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* WEIGHT STEPPER */
+    .weight-controls {
+      display: grid;
+      grid-template-columns: 52px 1fr 52px;
+      gap: 7px;
+      align-items: stretch;
+    }
+
+    .step-wt-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      height: 46px;
+    }
+    .step-wt-btn:active { transform: scale(0.94); background: var(--petrol-soft); border-color: var(--petrol); }
+
+    .weight-input {
+      width: 100%;
+      height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      padding: 0 8px;
+      outline: none;
+    }
+    .weight-input:focus { border-color: var(--petrol); }
+
+    /* SET BUTTONS */
+    .field-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .field-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .quick-all-link {
+      background: none;
+      border: none;
+      color: var(--petrol);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .sets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+      gap: 7px;
+    }
+
+    .set-btn {
+      height: 54px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      transition: all 0.14s ease;
+    }
+    .set-btn:active { transform: scale(0.95); }
+    .set-btn .s-num { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .set-btn .s-state { font-size: 15px; font-weight: 800; }
+    .set-btn.checked {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.26);
+    }
+    .set-btn.checked .s-num { color: rgba(255,255,255,0.88); }
+    [data-theme="dark"] .set-btn.checked {
+      color: #09090B;
+      box-shadow: 0 4px 14px rgba(184, 255, 44, 0.28);
+    }
+    [data-theme="dark"] .set-btn.checked .s-num { color: rgba(9,9,11,0.75); }
+
+    .single-done-btn {
+      width: 100%;
+      height: 52px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .single-done-btn.checked { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+    [data-theme="dark"] .single-done-btn.checked { color: #09090B; }
+
+    /* COMPACT NOTE */
+    .note-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: none;
+      border: 1px dashed var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+    .note-area {
+      width: 100%;
+      min-height: 58px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      resize: vertical;
+      outline: none;
+      display: none;
+    }
+    .note-area.open { display: block; }
+    .note-area:focus { border-color: var(--petrol); }
+
+    /* CARD NAV */
+    .card-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 8px;
+    }
+
+    .nav-action-btn {
+      height: 48px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .nav-action-btn:disabled { opacity: 0.4; cursor: default; }
+    .nav-action-btn.primary { background: var(--petrol); border-color: var(--petrol); color: #FFFFFF; }
+    [data-theme="dark"] .nav-action-btn.primary { color: #09090B; }
+    .nav-action-btn.primary.ready-next { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+    [data-theme="dark"] .nav-action-btn.primary.ready-next { color: #09090B; }
+
+    /* COMBINED PLAN + WEEK VIEW */
+    .week-strip-card {
+      background: #141417;
+      color: #F4F4F0;
+      border: 1.5px solid #2C2C35;
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    [data-theme="dark"] .week-strip-card { background: #16161B; color: #F4F4F0; border-color: #2C2C35; }
+
+    .week-strip-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .week-strip-top strong { font-size: 13.5px; font-weight: 800; }
+    .week-strip-top span { font-size: 12.5px; font-weight: 800; color: #B8FF2C; }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.14);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #FF4D00, #B8FF2C);
+      transition: width 0.25s ease;
+    }
+
+    .week-strip-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      opacity: 0.85;
+      font-weight: 600;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 2px 0;
+    }
+    .section-head h2 { margin: 0; font-size: 14px; font-weight: 800; }
+    .section-head span { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+    .compact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .compact-row {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .compact-row.row-done {
+      border-color: color-mix(in srgb, var(--green) 50%, var(--border));
+      background: color-mix(in srgb, var(--green-soft) 35%, var(--surface));
+    }
+
+    .compact-thumb {
+      width: 52px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 2px;
+    }
+    .compact-thumb svg { width: 100%; height: 100%; }
+
+    .compact-info { flex: 1; min-width: 0; }
+    .compact-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+    .compact-sub {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .mini-tag {
+      background: var(--petrol-soft);
+      color: var(--petrol-soft-text);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 10px;
+    }
+
+    .compact-check {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .compact-check.checked { background: var(--green); border-color: var(--green); color: #FFFFFF; font-size: 16px; }
+    [data-theme="dark"] .compact-check.checked { color: #09090B; }
+
+    /* COLLAPSIBLE SETTINGS */
+    details.settings-accordion {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 4px;
+    }
+    details.settings-accordion summary {
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+    }
+    details.settings-accordion summary::-webkit-details-marker { display: none; }
+    .settings-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .toggle-text strong { display: block; font-size: 12.5px; }
+    .toggle-text span { font-size: 10.5px; color: var(--text-muted); }
+
+    .switch {
+      width: 44px;
+      height: 26px;
+      border-radius: 99px;
+      background: var(--border);
+      border: none;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: transform 0.16s ease;
+    }
+    .switch.on { background: var(--green); }
+    .switch.on::after { transform: translateX(18px); }
+    [data-theme="dark"] .switch.on::after { background: #09090B; }
+
+    .btn-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .util-btn {
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .util-btn.full { grid-column: 1 / -1; }
+    .util-btn.primary { background: var(--petrol); border-color: var(--petrol); color: #FFFFFF; }
+    [data-theme="dark"] .util-btn.primary { color: #09090B; }
+    .util-btn.danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+
+    /* BOTTOM DOCK (SLIM TIMER + 2 TABS) */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 40;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .timer-strip {
+      background: #111114;
+      color: #F4F4F0;
+      border-top: 2px solid #FF4D00;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timer-progress-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: #B8FF2C;
+      width: 0%;
+      transition: width 0.25s linear;
+    }
+
+    .timer-readout {
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 68px;
+      color: #FF6320;
+    }
+    .timer-readout.finished { color: #B8FF2C; }
+
+    .timer-btns { display: flex; gap: 5px; align-items: center; }
+    .t-btn {
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #F4F4F0;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .t-btn.stop { background: rgba(248, 113, 113, 0.25); border-color: rgba(248, 113, 113, 0.5); }
+    .t-btn.hidden { display: none; }
+
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      height: 54px;
+    }
+
+    .bnav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      position: relative;
+    }
+    .bnav-btn .bn-icon { font-size: 17px; }
+    .bnav-btn .bn-label { font-size: 12px; font-weight: 800; }
+    .bnav-btn.active { color: var(--petrol); }
+    .bnav-btn.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 52px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--petrol);
+    }
+
+    /* TOAST & MODALS */
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #141417;
+      color: #F4F4F0;
+      border: 1px solid #FF4D00;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 100;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+      transition: transform 0.22s ease;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      place-items: center;
+      padding: 18px;
+      z-index: 90;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+    .modal-box h3 { margin: 0 0 8px; font-size: 15.5px; }
+    .modal-box p { margin: 0 0 14px; font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .zoom-svg-wrap svg { width: 100%; height: auto; max-height: 210px; display: block; margin: 8px 0 10px; }
+  
+    /* 12-WEEK PHASE BAR & CHECK-IN EXTENSIONS */
+    .phase-pill-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .phase-pill-bar strong { color: var(--petrol); font-weight: 800; }
+    .phase-pill-bar span { color: var(--text-muted); font-size: 10.5px; }
+
+    .week-stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .wk-step-btn {
+      width: 30px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #F4F4F0;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .wk-step-btn:active { transform: scale(0.92); }
+    .wk-step-btn:disabled { opacity: 0.35; cursor: default; }
+    .wk-step-label {
+      flex: 1;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #F4F4F0;
+    }
+    .wk-step-label small {
+      display: block;
+      font-size: 10px;
+      color: #FF7D45;
+      font-weight: 700;
+    }
+
+    .macro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .macro-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .macro-box strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--petrol);
+    }
+    .macro-box span {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .guide-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .guide-list strong { color: var(--text); }
+
+    .checkin-table-wrap {
+      overflow-x: auto;
+      margin: 0 -2px;
+    }
+    .checkin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+    }
+    .checkin-table th {
+      text-align: center;
+      padding: 5px 3px;
+      color: var(--text-muted);
+      font-weight: 800;
+      border-bottom: 1px solid var(--border);
+    }
+    .checkin-table th:first-child { text-align: left; }
+    .checkin-table td {
+      padding: 4px 2px;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    }
+    .checkin-table td:first-child {
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      padding-right: 6px;
+    }
+    .ci-input {
+      width: 100%;
+      min-width: 44px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      padding: 0 3px;
+      outline: none;
+    }
+    .ci-input:focus { border-color: var(--petrol); }
+    .cycle-note {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast">Gespeichert</div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-box">
+      <h3 id="modalTitle">Bestätigen</h3>
+      <p id="modalText">Möchtest du fortfahren?</p>
+      <div class="modal-actions">
+        <button class="util-btn" id="modalCancel">Abbrechen</button>
+        <button class="util-btn primary" id="modalOk">Bestätigen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISUAL ZOOM MODAL -->
+  <div class="modal-backdrop" id="visualModal">
+    <div class="modal-box">
+      <h3 id="visualModalTitle">Übungsausführung</h3>
+      <div class="zoom-svg-wrap" id="visualModalSvg"></div>
+      <p id="visualModalCue" style="color:var(--text); font-weight:600; margin-bottom:6px;"></p>
+      <p id="visualModalFocus" style="margin-bottom:14px;"></p>
+      <button class="util-btn primary" id="visualModalClose" style="width:100%">Schließen</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- SLIM STICKY TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="topbar-title-wrap">
+          <h1 class="brand-title" id="topDayTitle">A · Po &amp; Beine</h1>
+          <span class="top-badge pending" id="topDayBadge">0 / 6</span>
+        </div>
+        <button class="icon-btn" id="themeToggle" aria-label="Dark Mode">☀️</button>
+      </div>
+      <div class="day-pills" id="dayPills"></div>
+    </header>
+
+    <main class="main-content">
+      <div class="deload-banner" id="deloadBanner">🧘 DELOAD-WOCHE AKTIV · Sätze halbiert · ~70 % Gewicht · RIR 3–4</div>
+
+      <!-- TAB 1: WORKOUT FOCUS MODE -->
+      <section class="view active" id="view-workout">
+        <div class="phase-pill-bar" id="workoutPhaseBar">
+          <strong id="phaseTitleShort">Woche 1 · Grundlagen</strong>
+          <span id="phaseRirShort">Ziel: RIR 2–3</span>
+        </div>
+
+        <div class="stepper-strip" id="stepperStrip"></div>
+
+        <article class="focus-card" id="focusCard">
+          <div class="focus-meta">
+            <span class="cat-badge" id="cardCategory">Glutes</span>
+            <span class="ex-counter" id="cardCounter">Übung 1 / 6</span>
+          </div>
+
+          <div class="visual-stage" id="visualStage" title="Antippen für Detailansicht">
+            <div id="cardSvgWrap" style="width:100%; display:flex; justify-content:center;"></div>
+            <div class="cue-pill" id="cardCue"></div>
+          </div>
+
+          <h2 class="ex-title" id="cardTitle">Hip Thrust</h2>
+
+          <div class="ex-focus-row">
+            <span id="cardFocus">Glutes (Hauptübung), Hamstrings</span>
+            <span class="target-pill" id="cardTarget">3 × 8–10</span>
+          </div>
+
+          <div class="weight-controls" id="weightControls">
+            <button class="step-wt-btn" id="wtMinus" type="button">−2,5</button>
+            <input class="weight-input" id="wtInput" type="text" inputmode="text" autocomplete="off" />
+            <button class="step-wt-btn" id="wtPlus" type="button">+2,5</button>
+          </div>
+
+          <div>
+            <div class="field-label-row">
+              <span class="field-label" id="setsLabel">Sätze abhaken</span>
+              <button class="quick-all-link" id="toggleAllSetsBtn" type="button">Alle abhaken</button>
+            </div>
+            <div id="setsContainer"></div>
+          </div>
+
+          <div>
+            <button class="note-toggle" id="noteToggleBtn" type="button">
+              <span id="noteToggleLabel">📝 Notiz (Sitzhöhe, nächstes Ziel...)</span>
+              <span id="noteChevron">▾</span>
+            </button>
+            <textarea class="note-area" id="noteArea" placeholder="z. B. Bankhöhe, nächstes Mal +2,5 kg, nach Nachtschicht..."></textarea>
+          </div>
+        </article>
+
+        <div class="card-nav-row">
+          <button class="nav-action-btn" id="prevExBtn" type="button">← Zurück</button>
+          <button class="nav-action-btn primary" id="nextExBtn" type="button">Weiter →</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: COMBINED PLAN + 12-WEEK OVERVIEW -->
+      <section class="view" id="view-overview">
+        <div class="week-strip-card">
+          <div class="week-strip-top">
+            <strong id="weekDaysStat">Woche: 0 / 3 Kraft-Einheiten</strong>
+            <span id="weekPctStat">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="weekProgressFill" style="width:0%"></div>
+          </div>
+          <div class="week-strip-sub">
+            <span id="weekTasksStat">0 / 24 Aufgaben</span>
+            <span id="weekSetsStat">0 / 54 Sätze</span>
+          </div>
+          <div class="week-stepper-row">
+            <button class="wk-step-btn" id="weekPrevBtn" type="button" aria-label="Vorherige Woche">−</button>
+            <div class="wk-step-label">
+              <span id="weekPhaseTitle">Woche 1 / 12 · Phase 1: Grundlagen</span>
+              <small id="weekPhaseSub">RIR 2–3 · Technik festigen &amp; Rhythmus aufbauen</small>
+            </div>
+            <button class="wk-step-btn" id="weekNextBtn" type="button" aria-label="Nächste Woche">+</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2 id="planDayHeading">A · Studio: Po &amp; Beine</h2>
+          <span id="planDaySub">Tippen → Fokus-Modus</span>
+        </div>
+
+        <div class="compact-list" id="compactList"></div>
+
+        <!-- NUTRITION & SHIFT-WORK GUIDE -->
+        <details class="settings-accordion">
+          <summary>
+            <span>🥗 Ernährung &amp; Schicht-Guide (Body Recomp)</span>
+            <span style="font-size:11px; color:var(--text-muted);">▾</span>
+          </summary>
+          <div class="settings-body">
+            <div class="macro-grid">
+              <div class="macro-box">
+                <strong>125–140 g</strong>
+                <span>Eiweiß / Tag</span>
+              </div>
+              <div class="macro-box">
+                <strong>55–70 g</strong>
+                <span>Fett / Tag</span>
+              </div>
+              <div class="macro-box">
+                <strong>~2.000–2.200</strong>
+                <span>kcal Recomp-Anker</span>
+              </div>
+            </div>
+            <ul class="guide-list">
+              <li><strong>Strategie:</strong> Erhaltungsniveau bis leichtes Defizit (~200 kcal) — keine Crash-Diät! Kohlenhydrate bewusst für Trainingsleistung nutzen.</li>
+              <li><strong>Schichtdienst-Regel:</strong> Immer im <strong>Wochenschnitt</strong> bilanzieren statt nach starrem 24h-Tag. Nach harter Nachtschicht: Einheit verschieben oder Deload-Schalter nutzen.</li>
+              <li><strong>Protein-Quellen (3–4×/Tag):</strong> Skyr, Magerquark, Eier, Hähnchen, Fisch, Tofu, Hülsenfrüchte, Proteinshake / Isoclear.</li>
+              <li><strong>Alltagsbewegung:</strong> 7.000–9.000 Schritte/Tag als entspannte Orientierung passend zu den Schichten.</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- 4-WEEK CHECK-IN TRACKER -->
+        <details class="settings-accordion">
+          <summary>
+            <span>📏 4-Wochen-Check-in (Start · W4 · W8 · W12)</span>
+            <span style="font-size:11px; color:var(--text-muted);">▾</span>
+          </summary>
+          <div class="settings-body">
+            <div class="checkin-table-wrap">
+              <table class="checkin-table">
+                <thead>
+                  <tr>
+                    <th>Messpunkt</th>
+                    <th>Start</th>
+                    <th>W4</th>
+                    <th>W8</th>
+                    <th>W12</th>
+                  </tr>
+                </thead>
+                <tbody id="checkinTableBody"></tbody>
+              </table>
+            </div>
+            <p class="cycle-note">
+              <strong>Pro-Tipp:</strong> Gewicht als Wochendurchschnitt eintragen und Maße/Fotos wegen Zyklus-Schwankungen (1–2 kg Wasser) immer alle 4 Wochen in der gleichen Zyklusphase vergleichen.
+            </p>
+          </div>
+        </details>
+
+        <!-- SETTINGS & BACKUP -->
+        <details class="settings-accordion">
+          <summary>
+            <span>⚙️ Einstellungen, Deload &amp; Backup</span>
+            <span style="font-size:11px; color:var(--text-muted);">▾</span>
+          </summary>
+          <div class="settings-body">
+            <div class="toggle-row">
+              <div class="toggle-text">
+                <strong>Deload-Modus (Woche 8 / Schicht-Stress)</strong>
+                <span>Halbiert Sätze automatisch (~70 % Gewicht, Gewichte bleiben)</span>
+              </div>
+              <button class="switch" id="deloadSwitch" type="button" aria-label="Deload-Modus"></button>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-text">
+                <strong>Auto-Pausen-Timer</strong>
+                <span>Startet automatisch nach jedem Satz</span>
+              </div>
+              <button class="switch on" id="autoTimerSwitch" type="button" aria-label="Auto-Timer"></button>
+            </div>
+
+            <div class="toggle-row">
+              <div class="toggle-text">
+                <strong>Dark Mode</strong>
+                <span>Raw Iron Studio-Design</span>
+              </div>
+              <button class="switch on" id="darkModeSwitch" type="button" aria-label="Dark Mode"></button>
+            </div>
+
+            <div class="btn-stack">
+              <button class="util-btn primary full" id="newWeekBtn" type="button">🔄 Nächste Woche starten (Haken leeren)</button>
+              <button class="util-btn full" id="resetCurrentDayBtn" type="button">↺ Aktuelle Einheit zurücksetzen</button>
+              <button class="util-btn" id="exportBtn" type="button">⬇️ Backup (JSON)</button>
+              <button class="util-btn" id="importBtn" type="button">⬆️ Backup laden</button>
+              <button class="util-btn danger full" id="factoryResetBtn" type="button">Standard-Plan wiederherstellen</button>
+            </div>
+            <input type="file" id="importFileInput" accept="application/json" style="display:none" />
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <!-- SLIM DOCKED TIMER + 2-TAB BOTTOM NAV -->
+    <div class="bottom-dock">
+      <div class="timer-strip">
+        <div class="timer-progress-line" id="timerLine"></div>
+        <div class="timer-readout" id="timerReadout">⏱ 00:00</div>
+        <div class="timer-btns">
+          <button class="t-btn" data-sec="60" type="button">60s</button>
+          <button class="t-btn" data-sec="90" type="button">90s</button>
+          <button class="t-btn" data-sec="120" type="button">120s</button>
+          <button class="t-btn hidden" id="timerAdd15" type="button">+15s</button>
+          <button class="t-btn stop hidden" id="timerStop" type="button">✕</button>
+        </div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="bnav-btn active" data-tab="workout" type="button">
+          <span class="bn-icon">🏋️</span>
+          <span class="bn-label">Workout</span>
+        </button>
+        <button class="bnav-btn" data-tab="overview" type="button">
+          <span class="bn-icon">📅</span>
+          <span class="bn-label">Plan &amp; 12W</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'recomp_12w_plan_v1';
+
+    const EXERCISE_SVGS = {
+      "rdl": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="34" y1="108" x2="206" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <circle cx="152" cy="40" r="8.5" fill="var(--svg-body)"/>
+      <path d="M144 45 L100 56 L112 82 L106 106" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M136 48 L134 86" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
+      <circle cx="134" cy="90" r="11" stroke="var(--svg-equip)" stroke-width="4" fill="var(--surface)"/>
+      <ellipse cx="102" cy="71" rx="5.5" ry="13" transform="rotate(-18 102 71)" fill="var(--svg-accent)"/>
+      <circle cx="99" cy="56" r="6" fill="var(--svg-accent)"/>
+      <path d="M84 54 L62 54 M68 49 L61 54 L68 59" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="64" y="74" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">HÜFTE ZURÜCK</text>
+    </svg>`,
+      "leg_curl": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Floor -->
+      <line x1="20" y1="108" x2="220" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <!-- Machine frame & seat + backrest -->
+      <rect x="64" y="34" width="11" height="44" rx="4" fill="var(--svg-equip)"/>
+      <rect x="64" y="72" width="54" height="10" rx="4" fill="var(--svg-equip)"/>
+      <line x1="74" y1="82" x2="74" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="112" y1="82" x2="112" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
+      <!-- Athlete seated upright -->
+      <circle cx="88" cy="24" r="8.5" fill="var(--svg-body)"/>
+      <!-- Torso & Thigh -->
+      <path d="M84 35 L84 68 L128 68" stroke="var(--svg-body)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Arm gripping side handle -->
+      <path d="M85 44 L106 54" stroke="var(--svg-body)" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Thigh lock pad on top of knee -->
+      <rect x="108" y="54" width="22" height="9" rx="4.5" fill="var(--svg-equip)"/>
+      <!-- Ghosted START position: leg extended straight forward -->
+      <path d="M128 68 L176 68" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round" stroke-dasharray="5 4" opacity="0.35"/>
+      <circle cx="170" cy="76" r="5.5" stroke="var(--svg-equip)" stroke-width="2.5" stroke-dasharray="3 2" opacity="0.5"/>
+      <!-- Solid END position: lower leg curled down & back under seat -->
+      <path d="M128 68 L112 100 L122 102" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Machine lever arm + ankle roller pad -->
+      <line x1="128" y1="68" x2="106" y2="96" stroke="var(--svg-equip)" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="128" cy="68" r="4" fill="var(--surface)" stroke="var(--svg-equip)" stroke-width="2.5"/>
+      <circle cx="106" cy="96" r="6" fill="var(--svg-accent)"/>
+      <!-- Hamstring highlight underside of thigh -->
+      <ellipse cx="107" cy="72" rx="15" ry="4.5" fill="var(--svg-accent)"/>
+      <!-- Clear curved sweep arrow from extended to curled -->
+      <path d="M174 84 Q162 104 134 102 M141 97 L133 102 L140 107" stroke="var(--svg-arrow)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="184" y="42" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">BEINBEUGER</text>
+      <text x="184" y="53" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--text-muted)">FERSE ZURÜCK</text>
+    </svg>`,
+      "cable_crunch": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Floor & mat -->
+      <line x1="20" y1="108" x2="220" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <rect x="86" y="102" width="112" height="6" rx="3" fill="var(--svg-equip)"/>
+      <!-- High cable tower on left -->
+      <rect x="30" y="12" width="13" height="96" rx="3" fill="var(--svg-equip)"/>
+      <circle cx="43" cy="20" r="4.5" fill="var(--svg-accent)"/>
+      <!-- Cable going down to rope held beside head -->
+      <line x1="45" y1="22" x2="112" y2="66" stroke="var(--svg-equip)" stroke-width="2.5" stroke-dasharray="4 2"/>
+      <path d="M107 62 L117 70" stroke="var(--svg-accent)" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Ghosted upright starting torso -->
+      <path d="M150 74 L144 40" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round" stroke-dasharray="5 4" opacity="0.3"/>
+      <circle cx="143" cy="30" r="7.5" fill="var(--svg-body)" opacity="0.28"/>
+      <!-- Solid kneeling athlete crunching spine down & round -->
+      <!-- Lower legs kneeling on mat + upright thighs -->
+      <path d="M188 100 L146 100 L150 74" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Rounded crunching torso -->
+      <path d="M150 74 Q134 56 112 68" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round"/>
+      <circle cx="104" cy="76" r="8" fill="var(--svg-body)"/>
+      <!-- Hands holding rope next to temples -->
+      <path d="M126 64 L112 68" stroke="var(--svg-body)" stroke-width="5" stroke-linecap="round"/>
+      <!-- Highlighted contracting abs -->
+      <path d="M144 76 Q134 68 124 75" stroke="var(--svg-accent)" stroke-width="6" stroke-linecap="round"/>
+      <!-- Clear downward curl arrow -->
+      <path d="M124 30 Q100 36 96 58 M92 51 L96 59 L102 52" stroke="var(--svg-arrow)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="184" y="42" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">KNIEND AM SEIL</text>
+      <text x="184" y="53" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--text-muted)">RÜCKEN EINROLLEN</text>
+    </svg>`,
+      "seated_row": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="24" y="18" width="12" height="90" rx="3" fill="var(--svg-equip)"/>
+      <rect x="78" y="88" width="106" height="9" rx="4" fill="var(--svg-equip)"/>
+      <line x1="68" y1="74" x2="80" y2="96" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="36" y1="62" x2="122" y2="62" stroke="var(--svg-equip)" stroke-width="2.5" stroke-dasharray="4 2"/>
+      <circle cx="152" cy="30" r="8.5" fill="var(--svg-body)"/>
+      <path d="M150 40 L146 78 L98 78 L76 82" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M148 46 L166 62 L122 62" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="152" cy="55" rx="6" ry="12" fill="var(--svg-accent)"/>
+      <path d="M98 44 L130 44 M123 39 L131 44 L123 49" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+      "chest_press_2": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="70" y="34" width="10" height="54" rx="4" fill="var(--svg-equip)"/>
+      <rect x="70" y="80" width="44" height="9" rx="4" fill="var(--svg-equip)"/>
+      <line x1="30" y1="108" x2="210" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <circle cx="94" cy="36" r="8" fill="var(--svg-body)"/>
+      <path d="M90 46 L88 76 L122 78 L128 106" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M92 52 L144 52" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
+      <rect x="142" y="42" width="8" height="20" rx="3" fill="var(--svg-equip)"/>
+      <ellipse cx="96" cy="54" rx="8" ry="6" fill="var(--svg-accent)"/>
+      <path d="M158 52 L184 52 M177 47 L185 52 L177 57" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+      "db_lat_raise": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="120" cy="24" r="8.5" fill="var(--svg-body)"/>
+      <path d="M104 42 L136 42 L130 74 L110 74 Z" fill="var(--svg-body)"/>
+      <path d="M113 74 L110 108 M127 74 L130 108" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="101" cy="43" r="6.5" fill="var(--svg-accent)"/>
+      <circle cx="139" cy="43" r="6.5" fill="var(--svg-accent)"/>
+      <path d="M101 43 L62 46" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M139 43 L178 46" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
+      <rect x="52" y="40" width="12" height="14" rx="3" fill="var(--svg-equip)"/>
+      <rect x="176" y="40" width="12" height="14" rx="3" fill="var(--svg-equip)"/>
+      <path d="M68 78 Q56 64 58 55 M54 60 L58 54 L63 59" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M172 78 Q184 64 182 55 M177 59 L182 54 L186 60" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+      "face_pulls": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="34" y="14" width="12" height="94" rx="3" fill="var(--svg-equip)"/>
+      <line x1="46" y1="34" x2="122" y2="34" stroke="var(--svg-equip)" stroke-width="2.5" stroke-dasharray="4 2"/>
+      <path d="M114 34 L128 24 M114 34 L128 42" stroke="var(--svg-accent)" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="144" cy="34" r="8" fill="var(--svg-body)"/>
+      <path d="M144 44 L148 76 L138 106 M148 76 L158 106" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M144 48 L162 42 L128 30" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="148" cy="48" r="6.5" fill="var(--svg-accent)"/>
+      <path d="M76 22 L106 22 M99 17 L107 22 L99 27" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="184" y="96" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">ZUR STIRN ZIEHEN</text>
+    </svg>`,
+      "lunges": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="30" y1="108" x2="210" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <circle cx="120" cy="24" r="8" fill="var(--svg-body)"/>
+      <path d="M120 34 L120 64" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M120 64 L154 70 L154 105" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M120 64 L96 96 L76 105" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M120 40 L120 74" stroke="var(--svg-body)" stroke-width="5" stroke-linecap="round"/>
+      <rect x="112" y="74" width="16" height="8" rx="3" fill="var(--svg-equip)"/>
+      <ellipse cx="137" cy="67" rx="12" ry="5" fill="var(--svg-accent)"/>
+      <circle cx="118" cy="64" r="6" fill="var(--svg-accent)"/>
+      <path d="M186 44 L186 78 M181 50 L186 43 L191 50 M181 72 L186 79 L191 72" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+      "warmup_run_shoulder": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Left: Running -->
+      <line x1="18" y1="102" x2="102" y2="102" stroke="var(--svg-equip)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="62" cy="30" r="8" fill="var(--svg-body)"/>
+      <path d="M60 39 L53 64 L36 82 M53 64 L68 78 L64 98" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M58 44 L74 54 M58 44 L44 56" stroke="var(--svg-body)" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M24 44 L36 44 M20 54 L34 54" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Divider -->
+      <line x1="118" y1="22" x2="118" y2="98" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <!-- Right: Band Pull-Aparts / Shoulder Activation -->
+      <circle cx="180" cy="28" r="8" fill="var(--svg-body)"/>
+      <path d="M168 44 L192 44 L189 74 L171 74 Z" fill="var(--svg-body)"/>
+      <path d="M174 74 L172 102 M186 74 L188 102" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Arms pulling band apart horizontally -->
+      <path d="M168 46 L138 48 M192 46 L222 48" stroke="var(--svg-body)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="138" y1="48" x2="222" y2="48" stroke="var(--svg-accent)" stroke-width="3.5" stroke-dasharray="5 2"/>
+      <!-- Outward arrows -->
+      <path d="M150 34 L134 34 M140 30 L133 34 L140 38" stroke="var(--svg-arrow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M210 34 L226 34 M220 30 L227 34 L220 38" stroke="var(--svg-arrow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="180" y="114" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">SCHULTER-AKTIVIERUNG</text>
+    </svg>`,
+      "mobility": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="34" y="96" width="172" height="8" rx="4" fill="var(--svg-equip)"/>
+      <circle cx="126" cy="38" r="8" fill="var(--svg-body)"/>
+      <path d="M124 47 L116 74 L154 78 L154 94 M116 74 L82 94" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M124 52 L146 22 M124 52 L114 92" stroke="var(--svg-body)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="122" cy="58" r="7" fill="var(--svg-accent)" opacity="0.85"/>
+      <circle cx="116" cy="74" r="7" fill="var(--svg-accent)" opacity="0.85"/>
+      <path d="M164 46 Q172 28 156 18 M163 17 L155 17 L159 24" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+      "warmup_lower": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="28" y1="104" x2="212" y2="104" stroke="var(--border)" stroke-width="2"/>
+      <circle cx="64" cy="30" r="8" fill="var(--svg-body)"/>
+      <path d="M62 40 L56 64 L72 80 L66 102" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M56 64 L40 80 L36 98" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M60 44 L76 54" stroke="var(--svg-body)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M36 46 L48 46 M32 56 L44 56" stroke="var(--svg-arrow)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M112 58 L124 58 M118 52 L118 64" stroke="var(--svg-accent)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="174" cy="32" r="8" fill="var(--svg-body)"/>
+      <path d="M174 42 L174 66" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M174 66 L196 76 L196 102" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M174 66 L152 76 L152 102" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="150" y1="84" x2="198" y2="84" stroke="var(--svg-accent)" stroke-width="3.5" stroke-dasharray="4 2"/>
+      <text x="174" y="115" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">HÜFTE &amp; GLUTES</text>
+    </svg>`,
+      "hip_thrust": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="24" y1="106" x2="216" y2="106" stroke="var(--border)" stroke-width="2"/>
+      <rect x="36" y="64" width="46" height="42" rx="6" fill="var(--surface-alt)" stroke="var(--svg-equip)" stroke-width="2.5"/>
+      <circle cx="64" cy="48" r="8.5" fill="var(--svg-body)"/>
+      <path d="M74 58 L128 56 L154 78 L156 104" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="122" cy="54" r="13" stroke="var(--svg-equip)" stroke-width="4.5" fill="var(--surface)"/>
+      <circle cx="122" cy="54" r="4" fill="var(--svg-equip)"/>
+      <ellipse cx="122" cy="64" rx="13" ry="6.5" fill="var(--svg-accent)"/>
+      <path d="M122 36 L122 18 M116 24 L122 17 L128 24" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="184" y="42" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">1 SEK. HALTEN</text>
+      <text x="184" y="53" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--text-muted)">BECKEN KIPPEN</text>
+    </svg>`,
+      "leg_press": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="24" y1="108" x2="216" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <line x1="88" y1="96" x2="196" y2="34" stroke="var(--svg-equip)" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M54 60 L82 96 L108 96" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="158" y1="24" x2="176" y2="56" stroke="var(--svg-equip)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="64" cy="52" r="8" fill="var(--svg-body)"/>
+      <path d="M72 62 L92 88 L128 66 L162 42" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="111" cy="76" rx="14" ry="5.5" transform="rotate(-31 111 76)" fill="var(--svg-accent)"/>
+      <path d="M174 28 L196 16 M188 15 L197 15.5 L193 23.5" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="180" y="92" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">TIEF BEUGEN</text>
+      <text x="180" y="103" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--text-muted)">KNIE NICHT SPERREN</text>
+    </svg>`,
+      "abduction": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="88" y="64" width="64" height="36" rx="12" fill="var(--surface-alt)" stroke="var(--svg-equip)" stroke-width="2.5"/>
+      <ellipse cx="120" cy="80" rx="22" ry="12" fill="var(--svg-body)"/>
+      <circle cx="98" cy="78" r="6.5" fill="var(--svg-accent)"/>
+      <circle cx="142" cy="78" r="6.5" fill="var(--svg-accent)"/>
+      <path d="M104 72 L76 34" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M136 72 L164 34" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round"/>
+      <rect x="64" y="34" width="8" height="22" rx="3" transform="rotate(-24 64 34)" fill="var(--svg-equip)"/>
+      <rect x="168" y="34" width="8" height="22" rx="3" transform="rotate(24 168 34)" fill="var(--svg-equip)"/>
+      <path d="M62 46 L40 46 M46 41 L39 46 L46 51" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M178 46 L200 46 M194 41 L201 46 L194 51" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="120" y="113" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">DRAUFSICHT · AUSSEN DRÜCKEN</text>
+    </svg>`,
+      "glute_bridge_sl": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="24" y1="106" x2="216" y2="106" stroke="var(--border)" stroke-width="2"/>
+      <rect x="34" y="66" width="44" height="40" rx="6" fill="var(--surface-alt)" stroke="var(--svg-equip)" stroke-width="2.5"/>
+      <circle cx="62" cy="50" r="8" fill="var(--svg-body)"/>
+      <path d="M72 60 L124 56 L150 78 L152 104" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M124 56 L156 38 L178 30" stroke="var(--svg-equip)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="122" cy="64" rx="12" ry="6" fill="var(--svg-accent)"/>
+      <path d="M122 38 L122 20 M116 26 L122 19 L128 26" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="184" y="66" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">EINBEINIG</text>
+      <text x="184" y="77" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--text-muted)">OBEN 1 SEK. FEST</text>
+    </svg>`,
+      "incline_pushup": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="24" y1="106" x2="216" y2="106" stroke="var(--border)" stroke-width="2"/>
+      <rect x="148" y="62" width="54" height="44" rx="5" fill="var(--surface-alt)" stroke="var(--svg-equip)" stroke-width="2.5"/>
+      <circle cx="154" cy="30" r="8" fill="var(--svg-body)"/>
+      <path d="M146 38 L58 102" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M142 42 L156 62" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
+      <ellipse cx="132" cy="49" rx="10" ry="5" transform="rotate(-36 132 49)" fill="var(--svg-accent)"/>
+      <path d="M180 26 L180 52 M175 32 L180 25 L185 32 M175 46 L180 53 L185 46" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="76" y="42" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">ERHÖHT · GERADE LINIE</text>
+    </svg>`,
+      "band_pull_apart": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="120" cy="24" r="8.5" fill="var(--svg-body)"/>
+      <path d="M120 35 L120 82" stroke="var(--svg-body)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M62 46 L178 46" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round"/>
+      <line x1="62" y1="53" x2="178" y2="53" stroke="var(--svg-accent)" stroke-width="4" stroke-dasharray="6 3" stroke-linecap="round"/>
+      <ellipse cx="104" cy="46" rx="9" ry="5" fill="var(--svg-accent)"/>
+      <ellipse cx="136" cy="46" rx="9" ry="5" fill="var(--svg-accent)"/>
+      <path d="M52 46 L30 46 M36 41 L29 46 L36 51" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M188 46 L210 46 M204 41 L211 46 L204 51" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="120" y="106" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">SCHULTERBLÄTTER ZUSAMMEN</text>
+    </svg>`,
+      "dead_bug": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="24" y1="98" x2="216" y2="98" stroke="var(--border)" stroke-width="2.5"/>
+      <circle cx="64" cy="86" r="8" fill="var(--svg-body)"/>
+      <path d="M74 90 L138 90" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round"/>
+      <ellipse cx="110" cy="86" rx="16" ry="5" fill="var(--svg-accent)"/>
+      <path d="M84 86 L42 64" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M138 90 L188 76" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M88 86 L92 48" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M138 90 L142 58 L170 58" stroke="var(--svg-equip)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M188 64 L206 72" stroke="var(--svg-arrow)" stroke-width="2.4" stroke-linecap="round"/>
+      <text x="120" y="28" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">UNTERER RÜCKEN FEST AM BODEN</text>
+    </svg>`,
+      "side_plank": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="24" y1="102" x2="216" y2="102" stroke="var(--border)" stroke-width="2.5"/>
+      <path d="M78 58 L78 98 L98 98" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="62" cy="46" r="8" fill="var(--svg-body)"/>
+      <path d="M72 56 L186 98" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round"/>
+      <ellipse cx="122" cy="76" rx="18" ry="5.5" transform="rotate(20 122 76)" fill="var(--svg-accent)"/>
+      <path d="M126 56 L126 36 M120 42 L126 35 L132 42" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="158" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">HÜFTE HOCH HALTEN</text>
+    </svg>`,
+      "lat_pulldown": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="120" y1="8" x2="120" y2="26" stroke="var(--svg-equip)" stroke-width="2.5"/>
+      <line x1="72" y1="26" x2="168" y2="26" stroke="var(--svg-equip)" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="120" cy="48" r="8.5" fill="var(--svg-body)"/>
+      <path d="M120 58 L120 96" stroke="var(--svg-body)" stroke-width="8" stroke-linecap="round"/>
+      <rect x="96" y="96" width="48" height="8" rx="4" fill="var(--svg-equip)"/>
+      <path d="M80 28 L88 54 L112 62" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M160 28 L152 54 L128 62" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="109" cy="74" rx="5.5" ry="12" transform="rotate(14 109 74)" fill="var(--svg-accent)"/>
+      <ellipse cx="131" cy="74" rx="5.5" ry="12" transform="rotate(-14 131 74)" fill="var(--svg-accent)"/>
+      <path d="M62 34 L62 60 M57 54 L62 61 L67 54" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M178 34 L178 60 M173 54 L178 61 L183 54" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="120" y="116" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">ELLENBOGEN NACH UNTEN ZIEHEN</text>
+    </svg>`,
+      "cable_kickback": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="24" y1="106" x2="216" y2="106" stroke="var(--border)" stroke-width="2"/>
+      <rect x="34" y="18" width="12" height="88" rx="3" fill="var(--svg-equip)"/>
+      <circle cx="96" cy="30" r="8" fill="var(--svg-body)"/>
+      <path d="M92 39 L106 64 L102 104" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M90 44 L48 48" stroke="var(--svg-body)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M108 64 L162 78 L184 72" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="46" y1="98" x2="180" y2="74" stroke="var(--svg-equip)" stroke-width="2" stroke-dasharray="4 3"/>
+      <circle cx="112" cy="64" r="7.5" fill="var(--svg-accent)"/>
+      <path d="M168 58 L194 52 M186 48 L195 52 L189 59" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="166" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">OHNE HOHLKREUZ</text>
+    </svg>`,
+      "walk_neat": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="24" y1="104" x2="216" y2="104" stroke="var(--border)" stroke-width="2"/>
+      <circle cx="96" cy="28" r="8.5" fill="var(--svg-body)"/>
+      <path d="M96 39 L94 68 L114 102" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M94 68 L74 102" stroke="var(--svg-body)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M95 45 L112 60 M95 45 L78 58" stroke="var(--svg-body)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M138 56 L196 56 M188 50 L197 56 L188 62" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="166" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-accent)">7.000–9.000</text>
+      <text x="166" y="76" text-anchor="middle" font-size="8" font-weight="700" fill="var(--text-muted)">SCHRITTE · NEAT</text>
+    </svg>`
+    };
+
+    const DEFAULT_PLAN = [
+      {
+        id: 'day_a',
+        short: 'A',
+        mini: 'Po/Beine',
+        isMainWorkout: true,
+        title: 'A · Studio: Po & Beine',
+        subtitle: 'Glutes, Hams, Quads & Core (15 Sätze · ~55 Min.)',
+        exercises: [
+          { id: 'a1', svg: 'warmup_lower', cat: 'Warm-up', name: 'Warm-up: Laufband / Stepper + Hüft- & Glute-Aktivierung', sets: 1, deloadSets: 1, target: '5–8 Min. locker', weight: '', noWeight: true, rest: 45, focus: 'Kreislauf, Hüftmobilität & Po-Aktivierung', cue: '5 Min. zügig gehen/Stepper + 2 lockere Sätze Glute Bridges / Monster Walks zur Aktivierung.' },
+          { id: 'a2', svg: 'hip_thrust', cat: 'Po (Hauptübung)', name: 'Hip Thrust (Langhantel od. Maschine)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '40 kg', rest: 120, focus: 'Gluteus Maximus (Hauptreiz)', cue: 'Schulterblätter an der Bank, Kinn leicht zur Brust, oben 1 Sek. voll anspannen – kein Hohlkreuz!' },
+          { id: 'a3', svg: 'rdl', cat: 'Hintere Kette', name: 'Romanian Deadlift / RDL (LH od. KH)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '2 × 12 kg', rest: 120, focus: 'Hamstrings, Glutes, unterer Rücken', cue: 'Rücken gerade, Gewicht eng am Bein führen, Hüfte weit zurückschieben bis starke Dehnung im Beinbeuger.' },
+          { id: 'a4', svg: 'leg_press', cat: 'Beine / Quads', name: 'Beinpresse (Füße mittel-hoch)', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '60 kg', rest: 90, focus: 'Quadrizeps & Glutes', cue: 'Kontrolliert tief absenken ohne dass der untere Rücken abhebt, Knie oben nicht komplett durchdrücken.' },
+          { id: 'a5', svg: 'abduction', cat: 'Po Seite', name: 'Abduktionsmaschine (leicht vorgelehnt)', sets: 3, deloadSets: 2, repRange: '12–15', target: '3 × 12–15', weight: '35 kg', rest: 60, focus: 'Gluteus Medius (obere/seitl. Po-Form)', cue: 'Oberkörper leicht nach vorne lehnen, kontrolliert nach außen drücken & kurz halten – kein Schwung.' },
+          { id: 'a6', svg: 'cable_crunch', cat: 'Bauch (Progressiv)', name: 'Cable Crunches od. Beinheben im Stütz', sets: 3, deloadSets: 2, repRange: '10–15', target: '3 × 10–15', weight: '20 kg', rest: 60, focus: 'Gerader Bauchmuskel (progressiv ladbar)', cue: 'Hüfte ruhig halten und Wirbelsäule aktiv einrollen – deutlich effektiver für Bauchmuskeln als nur Halten.' }
+        ]
+      },
+      {
+        id: 'day_b',
+        short: 'B',
+        mini: 'Zuhause',
+        isMainWorkout: true,
+        title: 'B · Zuhause: Po, Haltung & Core',
+        subtitle: 'Unilateral, Haltung & Core (16 Sätze · ~35 Min.)',
+        exercises: [
+          { id: 'b1', svg: 'mobility', cat: 'Warm-up', name: 'Warm-up: 5 Min. Mobilisieren (Hüfte, Schultern, Squats)', sets: 1, deloadSets: 1, target: '5 Min. locker', weight: '', noWeight: true, rest: 30, focus: 'Gelenkmobilität & Puls', cue: 'Armkreisen, Hüftöffner und 15 langsame Körpergewichts-Kniebeugen zum Warmwerden.' },
+          { id: 'b2', svg: 'glute_bridge_sl', cat: 'Po (Unilateral)', name: 'Single-Leg Hip Thrust / Elevated Glute Bridge', sets: 3, deloadSets: 2, repRange: '10–12 je Bein', target: '3 × 10–12 je Bein', weight: 'Eigengewicht', rest: 60, focus: 'Glutes (hohe Spannung ohne Studio)', cue: 'Schulterblätter an Couch/Bettkante, ein Bein anheben, langsam absenken & oben 1 Sek. anspannen. Ab W5 gern Rucksack/KH auf Hüfte.' },
+          { id: 'b3', svg: 'lunges', cat: 'Beine & Po', name: 'Bulgarian Split Squats od. Reverse Lunges', sets: 3, deloadSets: 2, repRange: '10 je Bein', target: '3 × 10 je Bein', weight: 'Eigengewicht', rest: 75, focus: 'Quads, Glutes & Stabilität', cue: 'Kontrolliert tief gehen (3 Sek. abwärts), über die vordere Ferse hochdrücken. Ab Woche 5 mit Rucksack oder KH steigern.' },
+          { id: 'b4', svg: 'incline_pushup', cat: 'Oberkörper Push', name: 'Erhöhte Liegestütze (Tisch / Bettkante)', sets: 3, deloadSets: 2, repRange: '8–12', target: '3 × 8–12', weight: '', noWeight: true, rest: 60, focus: 'Brust, Schultern, Trizeps & Core', cue: 'Besser als Knie-Liegestütze: volle Körperspannung, Ellenbogen ~45° eng. Wenn 12 leicht sind → tiefere Kante wählen.' },
+          { id: 'b5', svg: 'band_pull_apart', cat: 'Rücken & Haltung', name: 'Band Pull-Aparts od. Tür-/Handtuch-Rudern', sets: 3, deloadSets: 2, repRange: '15', target: '3 × 15', weight: '', noWeight: true, rest: 45, focus: 'Oberer Rücken & hintere Schulter (2. Reiz)', cue: 'Ohne Band: stabiles Handtuch um Türklinke/Pfosten legen und eng zur Brust rudern. Schulterblätter aktiv zusammenziehen.' },
+          { id: 'b6', svg: 'dead_bug', cat: 'Tiefer Core', name: 'Dead Bug (langsam & kontrolliert)', sets: 2, deloadSets: 1, repRange: '10 je Seite', target: '2 × 10 je Seite', weight: '', noWeight: true, rest: 45, focus: 'Tiefer Rumpf (Transversus)', cue: 'Unteren Rücken durchgehend fest in die Matte drücken, Arm und gegenseitiges Bein langsam ausstrecken.' },
+          { id: 'b7', svg: 'side_plank', cat: 'Seitl. Core', name: 'Side Plank', sets: 2, deloadSets: 1, repRange: '30 Sek. je Seite', target: '2 × 30 Sek. je Seite', weight: '', noWeight: true, rest: 45, focus: 'Seitliche Bauchmuskeln & Hüftstabilität', cue: 'Ellenbogen direkt unter der Schulter, Hüfte sauber nach oben drücken, gerade Körperlinie halten.' }
+        ]
+      },
+      {
+        id: 'day_c',
+        short: 'C',
+        mini: 'Upper/Po',
+        isMainWorkout: true,
+        title: 'C · Studio: Rücken, Schultern & Po',
+        subtitle: 'Rücken, Schultern, 2. Quad-Reiz & Po (20 Sätze · ~55 Min.)',
+        exercises: [
+          { id: 'c1', svg: 'warmup_run_shoulder', cat: 'Warm-up', name: 'Warm-up: Rudern / Laufen + Band Pull-Aparts', sets: 1, deloadSets: 1, target: '5–8 Min. locker', weight: '', noWeight: true, rest: 45, focus: 'Puls & Schulter-Aktivierung', cue: '5 Min. locker rudern/laufen + 2 lockere Sätze Schulter-Aktivierung vor dem Oberkörper-Training.' },
+          { id: 'c2', svg: 'lat_pulldown', cat: 'Rücken Breite', name: 'Lat Pulldown (schulterbreit / leicht weit)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '30 kg', rest: 90, focus: 'Latissimus (schmale Taillen-Optik), Bizeps', cue: 'Brust stolz, Ellenbogen senkrecht nach unten zur Hüfte ziehen, oben voll in die Dehnung gehen.' },
+          { id: 'c3', svg: 'seated_row', cat: 'Rücken Mitte', name: 'Rudern am Kabel (enger Griff)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '30 kg', rest: 90, focus: 'Mittlerer Rücken, Trapez, Haltung', cue: 'Aufrecht bleiben, Schulterblätter vorne sauber dehnen und hinten kräftig zusammenziehen.' },
+          { id: 'c4', svg: 'leg_press', cat: '2. Quad-Reiz', name: 'Beinpresse (eng/tief) od. Goblet Squat', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '50 kg', rest: 90, focus: 'Quadrizeps (2. Wochenreiz) & Glutes', cue: 'Füße etwas tiefer & enger auf der Platte (oder tiefe Goblet Squats mit KH) – schließt die Quad-Lücke!' },
+          { id: 'c5', svg: 'leg_curl', cat: 'Hamstrings', name: 'Beinbeuger sitzend (Leg Curls)', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '30 kg', rest: 75, focus: 'Beinbizeps (sitzend = maximaler Wachstumsreiz)', cue: 'Sitzend schlägt liegend: Oberschenkel fest unter dem Polster fixieren, Fersen kräftig zurückziehen & langsam vor.' },
+          { id: 'c6', svg: 'chest_press_2', cat: 'Brust', name: 'Brustpresse (Maschine)', sets: 2, deloadSets: 1, repRange: '10–12', target: '2 × 10–12', weight: '20 kg', rest: 75, focus: 'Brust, vordere Schulter & Trizeps', cue: 'Schulterblätter ins Polster drücken, Griffe auf Brusthöhe, sauber kontrolliert absenken.' },
+          { id: 'c7', svg: 'db_lat_raise', cat: 'Äußere Schulter', name: 'Kurzhantel-Seitheben', sets: 3, deloadSets: 2, repRange: '12–15', target: '3 × 12–15', weight: '2 × 4 kg', rest: 60, focus: 'Seitliche Schulter (athletische Silhouette)', cue: 'Arme leicht vor der Körperlinie (~20°) ohne Schwung bis Schulterhöhe anheben, langsam ablassen.' },
+          { id: 'c8', svg: 'face_pulls', cat: 'Haltung / Schulter', name: 'Face Pulls am Seilzug', sets: 2, deloadSets: 1, repRange: '15', target: '2 × 15', weight: '15 kg', rest: 60, focus: 'Hintere Schulter & Rotatoren (Haltung!)', cue: 'Seil Richtung Stirn ziehen und Daumen nach hinten rotieren – Goldstandard für aufrechte Haltung.' },
+          { id: 'c9', svg: 'cable_kickback', cat: 'Po Isolation', name: 'Cable Glute Kickbacks', sets: 2, deloadSets: 1, repRange: '12–15 je Bein', target: '2 × 12–15 je Bein', weight: '10 kg', rest: 60, focus: 'Gluteus Maximus (Finisher)', cue: 'Leicht vorlehnen, Fußschlaufe am tiefen Kabel, Bein kontrolliert nach hinten strecken – null Hohlkreuz.' }
+        ]
+      },
+      {
+        id: 'day_aktiv',
+        short: 'AKTIV',
+        mini: 'Schritte',
+        isMainWorkout: false,
+        title: 'Aktiv · NEAT & Regeneration',
+        subtitle: 'Spaziergang, Schritte & Schicht-Erholung',
+        exercises: [
+          { id: 'n1', svg: 'walk_neat', cat: 'Alltagsbewegung', name: 'Spaziergang / 7.000–9.000 Schritte', sets: 1, deloadSets: 1, target: '7.000–9.000 Schritte', weight: '', noWeight: true, rest: 0, focus: 'Kalorienverbrauch (NEAT) & Stressabbau', cue: 'Perfekt zwischen den Studio-Tagen oder nach einer anstrengenden Nachtschicht statt erzwungenem Krafttraining.' },
+          { id: 'n2', svg: 'mobility', cat: 'Regeneration', name: 'Mobility & Dehnen (10–15 Min.)', sets: 1, deloadSets: 1, target: '10–15 Min. locker', weight: '', noWeight: true, rest: 0, focus: 'Hüfte, BWS & Erholung', cue: 'Hüftbeuger öffnen, Brustwirbelsäule mobilisieren, tief durchatmen – Konstanz schlägt Perfektion.' }
+        ]
+      }
+    ];
+
+    const CHECKIN_METRICS = [
+      { id: 'weight', label: 'Gewicht Ø (kg)', ph: '70,0' },
+      { id: 'waist', label: 'Bauch (cm)', ph: 'cm' },
+      { id: 'hip', label: 'Hüfte (cm)', ph: 'cm' },
+      { id: 'thigh', label: 'Obersch. (cm)', ph: 'cm' },
+      { id: 'hip_thrust', label: 'Hip Thrust (kg)', ph: 'kg' },
+      { id: 'rdl', label: 'RDL (kg)', ph: 'kg' },
+      { id: 'leg_press', label: 'Beinpresse (kg)', ph: 'kg' },
+      { id: 'row', label: 'Rudern (kg)', ph: 'kg' }
+    ];
+    const CHECKIN_COLS = ['w0', 'w4', 'w8', 'w12'];
+
+    function getPhaseInfo(week) {
+      const w = Math.min(12, Math.max(1, Number(week) || 1));
+      if (w <= 4) return { num: 1, name: 'Grundlagen', rir: 'RIR 2–3', desc: 'Technik festigen & Rhythmus aufbauen', isDeloadWeek: false };
+      if (w <= 7) return { num: 2, name: 'Aufbau', rir: 'RIR 1–2', desc: 'Gewichte oder Wdh. schrittweise steigern', isDeloadWeek: false };
+      if (w === 8) return { num: 2, name: 'Deload-Woche', rir: 'RIR 3–4', desc: 'Sätze halbiert · ~70 % Gewicht · Regeneration', isDeloadWeek: true };
+      return { num: 3, name: 'Intensivierung', rir: 'RIR 0–1', desc: 'Anspruchsvoll & sauber · Schlaf priorisieren', isDeloadWeek: false };
+    }
+
+    function getEffectiveSets(ex) {
+      return state && state.deloadMode ? (ex.deloadSets || 1) : ex.sets;
+    }
+
+    function getEffectiveTarget(ex) {
+      if (state && state.deloadMode && ex.sets > 1) {
+        const ds = ex.deloadSets || 1;
+        return `${ds} × locker (~70 % · RIR 3–4)`;
+      }
+      if (ex.repRange && ex.sets > 1) {
+        const phase = getPhaseInfo(state ? state.currentWeek : 1);
+        return `${ex.sets} × ${ex.repRange} (${phase.rir})`;
+      }
+      return ex.target;
+    }
+
+    function createInitialState() {
+      const weights = {};
+      const notes = {};
+      const setsDone = {};
+      DEFAULT_PLAN.forEach(day => {
+        day.exercises.forEach(ex => {
+          weights[ex.id] = ex.weight;
+          notes[ex.id] = '';
+          setsDone[ex.id] = Array(ex.sets).fill(false);
+        });
+      });
+      return {
+        activeDayIndex: 0,
+        activeExerciseByDay: DEFAULT_PLAN.map(() => 0),
+        activeTab: 'workout',
+        currentWeek: 1,
+        darkMode: true,
+        autoTimer: true,
+        deloadMode: false,
+        weights,
+        notes,
+        setsDone,
+        checkins: {}
+      };
+    }
+
+    function normalizeState(parsed) {
+      const base = createInitialState();
+      if (!parsed || typeof parsed !== 'object') return base;
+      const mergedSetsDone = { ...base.setsDone };
+      DEFAULT_PLAN.forEach(day => {
+        day.exercises.forEach(ex => {
+          const saved = parsed.setsDone && Array.isArray(parsed.setsDone[ex.id]) ? parsed.setsDone[ex.id] : [];
+          mergedSetsDone[ex.id] = Array.from({ length: ex.sets }, (_, idx) => Boolean(saved[idx]));
+        });
+      });
+      const safeDay = Number.isInteger(parsed.activeDayIndex) && parsed.activeDayIndex >= 0 && parsed.activeDayIndex < DEFAULT_PLAN.length
+        ? parsed.activeDayIndex : 0;
+      const safeExByDay = Array.isArray(parsed.activeExerciseByDay) && parsed.activeExerciseByDay.length === DEFAULT_PLAN.length
+        ? parsed.activeExerciseByDay.map((v, dIdx) => {
+            const n = Number(v) || 0;
+            return n >= 0 && n < DEFAULT_PLAN[dIdx].exercises.length ? n : 0;
+          })
+        : base.activeExerciseByDay;
+      const safeWeek = Math.min(12, Math.max(1, Math.round(Number(parsed.currentWeek) || 1)));
+      return {
+        ...base,
+        ...parsed,
+        activeDayIndex: safeDay,
+        activeExerciseByDay: safeExByDay,
+        activeTab: parsed.activeTab === 'overview' ? 'overview' : 'workout',
+        currentWeek: safeWeek,
+        darkMode: parsed.darkMode !== undefined ? Boolean(parsed.darkMode) : true,
+        autoTimer: parsed.autoTimer !== undefined ? Boolean(parsed.autoTimer) : true,
+        deloadMode: Boolean(parsed.deloadMode),
+        weights: { ...base.weights, ...(parsed.weights || {}) },
+        notes: { ...base.notes, ...(parsed.notes || {}) },
+        setsDone: mergedSetsDone,
+        checkins: (parsed.checkins && typeof parsed.checkins === 'object') ? parsed.checkins : {}
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        return normalizeState(JSON.parse(raw));
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    let state = loadState();
+    let noteOpen = false;
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getActiveSetsSlice(ex) {
+      const n = getEffectiveSets(ex);
+      const arr = state.setsDone[ex.id] || [];
+      return Array.from({ length: n }, (_, i) => Boolean(arr[i]));
+    }
+
+    function isExerciseDone(ex) {
+      const slice = getActiveSetsSlice(ex);
+      return slice.length > 0 && slice.every(Boolean);
+    }
+
+    function countDayProgress(day) {
+      let done = 0;
+      day.exercises.forEach(ex => { if (isExerciseDone(ex)) done++; });
+      return { done, total: day.exercises.length, isComplete: done === day.exercises.length };
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function vibrate(pattern) {
+      if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (e) {} }
+    }
+
+    function playDoneBeep() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        [0, 0.22].forEach((offset, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = idx === 0 ? 740 : 980;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + offset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + 0.19);
+        });
+      } catch (e) {}
+    }
+
+    /* REST TIMER */
+    let timerTotal = 0;
+    let timerEndTs = 0;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const readout = document.getElementById('timerReadout');
+      const line = document.getElementById('timerLine');
+      const add15 = document.getElementById('timerAdd15');
+      const stopBtn = document.getElementById('timerStop');
+
+      if (!timerEndTs) {
+        readout.textContent = '⏱ 00:00';
+        readout.classList.remove('finished');
+        line.style.width = '0%';
+        add15.classList.add('hidden');
+        stopBtn.classList.add('hidden');
+        return;
+      }
+      add15.classList.remove('hidden');
+      stopBtn.classList.remove('hidden');
+
+      const remaining = (timerEndTs - Date.now()) / 1000;
+      if (remaining <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerEndTs = 0;
+        readout.textContent = '✅ GO!';
+        readout.classList.add('finished');
+        line.style.width = '100%';
+        add15.classList.add('hidden');
+        stopBtn.classList.add('hidden');
+        playDoneBeep();
+        vibrate([140, 80, 140]);
+        showToast('Pause vorbei — nächster Satz!');
+        return;
+      }
+      readout.classList.remove('finished');
+      readout.textContent = '⏱ ' + formatTime(remaining);
+      const pct = timerTotal > 0 ? Math.min(100, Math.max(0, ((timerTotal - remaining) / timerTotal) * 100)) : 0;
+      line.style.width = pct + '%';
+    }
+
+    function startTimer(seconds) {
+      if (!seconds || seconds <= 0) return;
+      timerTotal = seconds;
+      timerEndTs = Date.now() + seconds * 1000;
+      clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(updateTimerUI, 250);
+    }
+
+    function addTimerSeconds(delta) {
+      if (!timerEndTs) { startTimer(60); return; }
+      timerTotal += delta;
+      timerEndTs += delta * 1000;
+      updateTimerUI();
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerEndTs = 0;
+      timerTotal = 0;
+      updateTimerUI();
+    }
+
+    function adjustWeightString(str, delta) {
+      const s = (str || '').trim();
+      if (!s || s === '—') return `${String(Math.max(0, delta)).replace('.', ',')} kg`;
+      const matches = [...s.matchAll(/(\d+(?:[.,]\d+)?)/g)];
+      if (matches.length === 0) return delta > 0 ? `${s} + ${String(delta).replace('.', ',')} kg` : s;
+      const targetMatch = s.includes('→') ? matches[0] : matches[matches.length - 1];
+      const rawNum = targetMatch[0];
+      const val = parseFloat(rawNum.replace(',', '.'));
+      const newVal = Math.max(0, Math.round((val + delta) * 10) / 10);
+      const formatted = Number.isInteger(newVal) ? String(newVal) : String(newVal).replace('.', ',');
+      return s.slice(0, targetMatch.index) + formatted + s.slice(targetMatch.index + rawNum.length);
+    }
+
+    function setWeekNumber(newWeek) {
+      const clamped = Math.min(12, Math.max(1, newWeek));
+      const prevWeek = state.currentWeek;
+      state.currentWeek = clamped;
+      if (clamped === 8 && prevWeek !== 8) {
+        state.deloadMode = true;
+        showToast('🧘 Woche 8: Deload-Modus automatisch aktiviert');
+      } else if (prevWeek === 8 && clamped !== 8 && state.deloadMode) {
+        state.deloadMode = false;
+        showToast(`🔥 Woche ${clamped}: Reguläres Volumen aktiv`);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.darkMode ? 'dark' : 'light');
+      document.getElementById('themeToggle').textContent = state.darkMode ? '☀️' : '🌙';
+      document.getElementById('darkModeSwitch').classList.toggle('on', state.darkMode);
+      document.getElementById('autoTimerSwitch').classList.toggle('on', state.autoTimer);
+      document.getElementById('deloadSwitch').classList.toggle('on', Boolean(state.deloadMode));
+      document.getElementById('deloadBanner').classList.toggle('active', Boolean(state.deloadMode));
+      document.getElementById('metaThemeColor').setAttribute('content', state.darkMode ? '#09090B' : '#141417');
+    }
+
+    let modalConfirmCb = null;
+    function openConfirm(title, text, cb) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalText').textContent = text;
+      modalConfirmCb = cb;
+      document.getElementById('confirmModal').classList.add('open');
+    }
+    function closeConfirm() {
+      document.getElementById('confirmModal').classList.remove('open');
+      modalConfirmCb = null;
+    }
+
+    function openVisualModal(ex) {
+      document.getElementById('visualModalTitle').textContent = ex.name;
+      document.getElementById('visualModalSvg').innerHTML = EXERCISE_SVGS[ex.svg] || '';
+      document.getElementById('visualModalCue').textContent = ex.cue;
+      document.getElementById('visualModalFocus').textContent = 'Zielmuskeln: ' + ex.focus;
+      document.getElementById('visualModal').classList.add('open');
+    }
+
+    /* RENDERERS */
+    function renderTopBar() {
+      const day = DEFAULT_PLAN[state.activeDayIndex];
+      const prog = countDayProgress(day);
+      document.getElementById('topDayTitle').textContent = day.title;
+      const badge = document.getElementById('topDayBadge');
+      badge.className = 'top-badge ' + (prog.isComplete ? 'done' : 'pending');
+      badge.textContent = prog.isComplete ? '✅ ERFÜLLT' : `${prog.done} / ${prog.total}`;
+
+      const wrap = document.getElementById('dayPills');
+      wrap.innerHTML = '';
+      DEFAULT_PLAN.forEach((d, idx) => {
+        const p = countDayProgress(d);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'day-pill' +
+          (idx === state.activeDayIndex ? ' active' : '') +
+          (p.isComplete ? ' done' : p.done > 0 ? ' partial' : '');
+        btn.innerHTML = `<span class="d-short">${d.short}</span><span class="d-sub">${d.mini}</span><span class="d-bar"></span>`;
+        btn.addEventListener('click', () => {
+          state.activeDayIndex = idx;
+          noteOpen = false;
+          saveState();
+          renderAll();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderFocusMode() {
+      const phase = getPhaseInfo(state.currentWeek);
+      document.getElementById('phaseTitleShort').textContent = `Woche ${state.currentWeek}/12 · ${phase.name}`;
+      document.getElementById('phaseRirShort').textContent = state.deloadMode ? 'Deload · ~70 % · RIR 3–4' : `Ziel: ${phase.rir}`;
+
+      const day = DEFAULT_PLAN[state.activeDayIndex];
+      const prog = countDayProgress(day);
+      let exIdx = state.activeExerciseByDay[state.activeDayIndex] || 0;
+      if (exIdx >= day.exercises.length) exIdx = 0;
+      state.activeExerciseByDay[state.activeDayIndex] = exIdx;
+      const ex = day.exercises[exIdx];
+      const effSets = getEffectiveSets(ex);
+      const setsArr = getActiveSetsSlice(ex);
+      const exDone = setsArr.every(Boolean);
+
+      // Stepper
+      const strip = document.getElementById('stepperStrip');
+      strip.innerHTML = '';
+      day.exercises.forEach((item, i) => {
+        const done = isExerciseDone(item);
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'step-chip' + (done ? ' done' : '') + (i === exIdx ? ' current' : '');
+        chip.textContent = done && i !== exIdx ? '✓' : String(i + 1);
+        chip.addEventListener('click', () => {
+          state.activeExerciseByDay[state.activeDayIndex] = i;
+          noteOpen = false;
+          saveState();
+          renderFocusMode();
+        });
+        strip.appendChild(chip);
+      });
+
+      // Card
+      document.getElementById('focusCard').classList.toggle('card-done', exDone);
+      document.getElementById('cardCategory').textContent = ex.cat;
+      document.getElementById('cardCounter').textContent = `Übung ${exIdx + 1} / ${day.exercises.length}`;
+      document.getElementById('cardSvgWrap').innerHTML = EXERCISE_SVGS[ex.svg] || '';
+      document.getElementById('cardCue').innerHTML = `<strong>Ausführung:</strong> ${ex.cue}`;
+      document.getElementById('cardTitle').textContent = ex.name;
+      document.getElementById('cardFocus').textContent = ex.focus;
+      document.getElementById('cardTarget').textContent = getEffectiveTarget(ex);
+
+      const wtControls = document.getElementById('weightControls');
+      if (ex.noWeight) {
+        wtControls.style.display = 'none';
+      } else {
+        wtControls.style.display = '';
+        document.getElementById('wtInput').value = state.weights[ex.id] ?? ex.weight;
+      }
+
+      // Sets
+      const setsContainer = document.getElementById('setsContainer');
+      const toggleAllBtn = document.getElementById('toggleAllSetsBtn');
+      const setsLabel = document.getElementById('setsLabel');
+      setsContainer.innerHTML = '';
+
+      if (effSets === 1) {
+        setsLabel.textContent = 'Aufgabe abhaken';
+        toggleAllBtn.style.display = 'none';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'single-done-btn' + (setsArr[0] ? ' checked' : '');
+        btn.textContent = setsArr[0] ? '✅ Erledigt!' : '⬜ Als erledigt abhaken';
+        btn.addEventListener('click', () => {
+          const full = Array.from({ length: ex.sets }, (_, idx) => Boolean((state.setsDone[ex.id] || [])[idx]));
+          full[0] = !setsArr[0];
+          state.setsDone[ex.id] = full;
+          setsArr[0] = full[0];
+          vibrate(25);
+          if (setsArr[0] && state.autoTimer && ex.rest > 0) startTimer(ex.rest);
+          saveState();
+          renderAll();
+        });
+        setsContainer.appendChild(btn);
+      } else {
+        setsLabel.textContent = `Sätze (${setsArr.filter(Boolean).length} / ${effSets})`;
+        toggleAllBtn.style.display = 'inline';
+        toggleAllBtn.textContent = exDone ? 'Alle leeren' : 'Alle abhaken';
+        const grid = document.createElement('div');
+        grid.className = 'sets-grid';
+        setsArr.forEach((checked, sIdx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'set-btn' + (checked ? ' checked' : '');
+          b.innerHTML = `<span class="s-num">Satz ${sIdx + 1}</span><span class="s-state">${checked ? '✓' : sIdx + 1}</span>`;
+          b.addEventListener('click', () => {
+            const full = Array.from({ length: ex.sets }, (_, idx) => Boolean((state.setsDone[ex.id] || [])[idx]));
+            full[sIdx] = !setsArr[sIdx];
+            state.setsDone[ex.id] = full;
+            setsArr[sIdx] = full[sIdx];
+            vibrate(25);
+            if (setsArr[sIdx] && state.autoTimer && ex.rest > 0) startTimer(ex.rest);
+            if (setsArr.every(Boolean) && countDayProgress(day).isComplete) {
+              vibrate([40, 40, 80]);
+              showToast(`🔥 ${day.mini}-Einheit komplett erfüllt!`);
+            }
+            saveState();
+            renderAll();
+          });
+          grid.appendChild(b);
+        });
+        setsContainer.appendChild(grid);
+      }
+
+      // Notes
+      const noteVal = state.notes[ex.id] || '';
+      const noteArea = document.getElementById('noteArea');
+      noteArea.value = noteVal;
+      const showNote = noteOpen || noteVal.trim().length > 0;
+      noteArea.classList.toggle('open', showNote);
+      document.getElementById('noteChevron').textContent = showNote ? '▴' : '▾';
+      document.getElementById('noteToggleLabel').textContent = noteVal.trim().length > 0
+        ? '📝 Notiz bearbeiten'
+        : '📝 Notiz (Sitzhöhe, nächstes Ziel...)';
+
+      // Prev / Next
+      const prevBtn = document.getElementById('prevExBtn');
+      const nextBtn = document.getElementById('nextExBtn');
+      prevBtn.disabled = exIdx === 0;
+      if (exIdx < day.exercises.length - 1) {
+        nextBtn.textContent = exDone ? 'Nächste ✓ →' : 'Weiter →';
+        nextBtn.classList.toggle('ready-next', exDone);
+      } else {
+        nextBtn.textContent = prog.isComplete ? '🎉 Zum Wochenplan' : 'Zur Übersicht →';
+        nextBtn.classList.toggle('ready-next', prog.isComplete);
+      }
+    }
+
+    function renderCheckinTable() {
+      const tbody = document.getElementById('checkinTableBody');
+      tbody.innerHTML = '';
+      CHECKIN_METRICS.forEach(metric => {
+        const tr = document.createElement('tr');
+        const tdLabel = document.createElement('td');
+        tdLabel.textContent = metric.label;
+        tr.appendChild(tdLabel);
+
+        CHECKIN_COLS.forEach(col => {
+          const td = document.createElement('td');
+          const key = `${metric.id}_${col}`;
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.inputMode = 'decimal';
+          inp.className = 'ci-input';
+          inp.placeholder = metric.ph;
+          inp.value = state.checkins[key] || '';
+          inp.addEventListener('input', (e) => {
+            state.checkins[key] = e.target.value;
+            saveState();
+          });
+          td.appendChild(inp);
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderCombinedOverview() {
+      // Weekly totals (3 main strength workouts + active day)
+      const mainDays = DEFAULT_PLAN.filter(d => d.isMainWorkout);
+      let mainDone = 0, totalTasks = 0, doneTasks = 0, doneSets = 0, totalSets = 0;
+      DEFAULT_PLAN.forEach(d => {
+        const p = countDayProgress(d);
+        if (d.isMainWorkout && p.isComplete) mainDone++;
+        totalTasks += p.total;
+        doneTasks += p.done;
+        d.exercises.forEach(ex => {
+          const arr = getActiveSetsSlice(ex);
+          totalSets += arr.length;
+          doneSets += arr.filter(Boolean).length;
+        });
+      });
+
+      const weekPct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+      document.getElementById('weekDaysStat').textContent = `Woche ${state.currentWeek}: ${mainDone} / ${mainDays.length} Kraft-Einheiten`;
+      document.getElementById('weekPctStat').textContent = `${weekPct}%`;
+      document.getElementById('weekProgressFill').style.width = `${weekPct}%`;
+      document.getElementById('weekTasksStat').textContent = `${doneTasks} / ${totalTasks} Aufgaben`;
+      document.getElementById('weekSetsStat').textContent = `${doneSets} / ${totalSets} Sätze`;
+
+      const phase = getPhaseInfo(state.currentWeek);
+      document.getElementById('weekPhaseTitle').textContent = `Woche ${state.currentWeek} / 12 · Phase ${phase.num}: ${phase.name}`;
+      document.getElementById('weekPhaseSub').textContent = `${phase.rir} · ${phase.desc}`;
+      document.getElementById('weekPrevBtn').disabled = state.currentWeek <= 1;
+      document.getElementById('weekNextBtn').disabled = state.currentWeek >= 12;
+
+      // Active Day Exercise List
+      const day = DEFAULT_PLAN[state.activeDayIndex];
+      document.getElementById('planDayHeading').textContent = `${day.title} — ${day.subtitle}`;
+
+      const list = document.getElementById('compactList');
+      list.innerHTML = '';
+      day.exercises.forEach((ex, i) => {
+        const effSets = getEffectiveSets(ex);
+        const setsArr = getActiveSetsSlice(ex);
+        const doneCount = setsArr.filter(Boolean).length;
+        const done = doneCount === effSets;
+
+        const row = document.createElement('div');
+        row.className = 'compact-row' + (done ? ' row-done' : '');
+
+        const thumb = document.createElement('div');
+        thumb.className = 'compact-thumb';
+        thumb.innerHTML = EXERCISE_SVGS[ex.svg] || '';
+
+        const info = document.createElement('div');
+        info.className = 'compact-info';
+        info.innerHTML = `
+          <div class="compact-name">${ex.name}</div>
+          <div class="compact-sub">
+            <span class="mini-tag">${getEffectiveTarget(ex)}</span>
+            ${ex.noWeight ? '' : `<span>${state.weights[ex.id] ?? ex.weight}</span>`}
+          </div>
+        `;
+
+        const chk = document.createElement('button');
+        chk.type = 'button';
+        chk.className = 'compact-check' + (done ? ' checked' : '');
+        chk.textContent = done ? '✓' : (effSets > 1 ? `${doneCount}/${effSets}` : '○');
+        chk.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const full = Array.from({ length: ex.sets }, (_, idx) => Boolean((state.setsDone[ex.id] || [])[idx]));
+          const targetVal = !done;
+          for (let k = 0; k < effSets; k++) full[k] = targetVal;
+          state.setsDone[ex.id] = full;
+          vibrate(25);
+          saveState();
+          renderAll();
+        });
+
+        row.appendChild(thumb);
+        row.appendChild(info);
+        row.appendChild(chk);
+        row.addEventListener('click', () => {
+          state.activeExerciseByDay[state.activeDayIndex] = i;
+          switchTab('workout');
+        });
+        list.appendChild(row);
+      });
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + tabName).classList.add('active');
+      document.querySelectorAll('.bnav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabName);
+      });
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderTopBar();
+      renderFocusMode();
+      renderCombinedOverview();
+    }
+
+    function bindEvents() {
+      const getCurrentEx = () => {
+        const day = DEFAULT_PLAN[state.activeDayIndex];
+        return day.exercises[state.activeExerciseByDay[state.activeDayIndex] || 0];
+      };
+
+      document.querySelectorAll('.bnav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('visualStage').addEventListener('click', () => openVisualModal(getCurrentEx()));
+      document.getElementById('visualModalClose').addEventListener('click', () => {
+        document.getElementById('visualModal').classList.remove('open');
+      });
+      document.getElementById('visualModal').addEventListener('click', (e) => {
+        if (e.target.id === 'visualModal') e.target.classList.remove('open');
+      });
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        saveState();
+        applyTheme();
+      });
+      document.getElementById('darkModeSwitch').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        saveState();
+        applyTheme();
+      });
+      document.getElementById('autoTimerSwitch').addEventListener('click', () => {
+        state.autoTimer = !state.autoTimer;
+        saveState();
+        applyTheme();
+        showToast(state.autoTimer ? 'Auto-Pausen-Timer AN' : 'Auto-Pausen-Timer AUS');
+      });
+      document.getElementById('deloadSwitch').addEventListener('click', () => {
+        state.deloadMode = !state.deloadMode;
+        saveState();
+        renderAll();
+        showToast(state.deloadMode ? 'Deload-Modus AN (Sätze halbiert)' : 'Normaler Plan aktiv');
+      });
+
+      document.getElementById('weekPrevBtn').addEventListener('click', () => setWeekNumber(state.currentWeek - 1));
+      document.getElementById('weekNextBtn').addEventListener('click', () => setWeekNumber(state.currentWeek + 1));
+
+      document.getElementById('wtMinus').addEventListener('click', () => {
+        const ex = getCurrentEx();
+        if (ex.noWeight) return;
+        state.weights[ex.id] = adjustWeightString(state.weights[ex.id] ?? ex.weight, -2.5);
+        vibrate(15);
+        saveState();
+        renderAll();
+      });
+      document.getElementById('wtPlus').addEventListener('click', () => {
+        const ex = getCurrentEx();
+        if (ex.noWeight) return;
+        state.weights[ex.id] = adjustWeightString(state.weights[ex.id] ?? ex.weight, 2.5);
+        vibrate(15);
+        saveState();
+        renderAll();
+      });
+      document.getElementById('wtInput').addEventListener('input', (e) => {
+        const ex = getCurrentEx();
+        if (ex.noWeight) return;
+        state.weights[ex.id] = e.target.value;
+        saveState();
+        renderCombinedOverview();
+      });
+
+      document.getElementById('toggleAllSetsBtn').addEventListener('click', () => {
+        const ex = getCurrentEx();
+        const effSets = getEffectiveSets(ex);
+        const full = Array.from({ length: ex.sets }, (_, idx) => Boolean((state.setsDone[ex.id] || [])[idx]));
+        const targetVal = !isExerciseDone(ex);
+        for (let k = 0; k < effSets; k++) full[k] = targetVal;
+        state.setsDone[ex.id] = full;
+        vibrate(25);
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('noteToggleBtn').addEventListener('click', () => {
+        const area = document.getElementById('noteArea');
+        const currentlyOpen = area.classList.contains('open');
+        noteOpen = !currentlyOpen;
+        area.classList.toggle('open', noteOpen);
+        document.getElementById('noteChevron').textContent = noteOpen ? '▴' : '▾';
+        if (noteOpen) area.focus();
+      });
+      document.getElementById('noteArea').addEventListener('input', (e) => {
+        state.notes[getCurrentEx().id] = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('prevExBtn').addEventListener('click', () => {
+        const cur = state.activeExerciseByDay[state.activeDayIndex] || 0;
+        if (cur > 0) {
+          state.activeExerciseByDay[state.activeDayIndex] = cur - 1;
+          noteOpen = false;
+          saveState();
+          renderFocusMode();
+        }
+      });
+      document.getElementById('nextExBtn').addEventListener('click', () => {
+        const day = DEFAULT_PLAN[state.activeDayIndex];
+        const cur = state.activeExerciseByDay[state.activeDayIndex] || 0;
+        if (cur < day.exercises.length - 1) {
+          state.activeExerciseByDay[state.activeDayIndex] = cur + 1;
+          noteOpen = false;
+          saveState();
+          renderFocusMode();
+        } else {
+          switchTab('overview');
+        }
+      });
+
+      // Swipe on Focus Card
+      let touchStartX = 0, touchStartY = 0;
+      const card = document.getElementById('focusCard');
+      card.addEventListener('touchstart', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      }, { passive: true });
+      card.addEventListener('touchend', (e) => {
+        if (!touchStartX) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = 0;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          const day = DEFAULT_PLAN[state.activeDayIndex];
+          const cur = state.activeExerciseByDay[state.activeDayIndex] || 0;
+          if (dx < 0 && cur < day.exercises.length - 1) {
+            state.activeExerciseByDay[state.activeDayIndex] = cur + 1;
+            noteOpen = false;
+            saveState();
+            renderFocusMode();
+          } else if (dx > 0 && cur > 0) {
+            state.activeExerciseByDay[state.activeDayIndex] = cur - 1;
+            noteOpen = false;
+            saveState();
+            renderFocusMode();
+          }
+        }
+      }, { passive: true });
+
+      document.querySelectorAll('.t-btn[data-sec]').forEach(btn => {
+        btn.addEventListener('click', () => { startTimer(Number(btn.dataset.sec)); vibrate(15); });
+      });
+      document.getElementById('timerAdd15').addEventListener('click', () => addTimerSeconds(15));
+      document.getElementById('timerStop').addEventListener('click', stopTimer);
+
+      document.getElementById('resetCurrentDayBtn').addEventListener('click', () => {
+        const day = DEFAULT_PLAN[state.activeDayIndex];
+        openConfirm('Einheit zurücksetzen?', `Alle Sätze für "${day.title}" werden geleert. Gewichte & Notizen bleiben gespeichert.`, () => {
+          day.exercises.forEach(ex => { state.setsDone[ex.id] = Array(ex.sets).fill(false); });
+          state.activeExerciseByDay[state.activeDayIndex] = 0;
+          saveState();
+          renderAll();
+          showToast('Einheit zurückgesetzt');
+        });
+      });
+
+      document.getElementById('newWeekBtn').addEventListener('click', () => {
+        const nextW = state.currentWeek < 12 ? state.currentWeek + 1 : 12;
+        const msg = state.currentWeek < 12
+          ? `Alle Haken werden geleert und Woche ${nextW} / 12 gestartet. Gewichte, Notizen & Check-in-Maße bleiben erhalten.`
+          : 'Alle Haken der Woche werden geleert. Gewichte, Notizen & Check-in-Maße bleiben erhalten.';
+        openConfirm('Nächste Woche starten?', msg, () => {
+          DEFAULT_PLAN.forEach(d => d.exercises.forEach(ex => { state.setsDone[ex.id] = Array(ex.sets).fill(false); }));
+          state.activeExerciseByDay = DEFAULT_PLAN.map(() => 0);
+          state.activeDayIndex = 0;
+          setWeekNumber(nextW);
+          showToast(`Woche ${state.currentWeek} gestartet 💪`);
+        });
+      });
+
+      document.getElementById('factoryResetBtn').addEventListener('click', () => {
+        openConfirm('Standard-Plan laden?', 'Alle eigenen Gewichte, Haken, Check-in-Werte und Notizen werden zurückgesetzt.', () => {
+          const keepDark = state.darkMode;
+          state = createInitialState();
+          state.darkMode = keepDark;
+          saveState();
+          renderCheckinTable();
+          renderAll();
+          showToast('Standard-Plan wiederhergestellt');
+        });
+      });
+
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `recomp-plan-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup gespeichert');
+      });
+
+      document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFileInput').click());
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            state = normalizeState(parsed);
+            saveState();
+            renderCheckinTable();
+            renderAll();
+            showToast('Backup geladen ✅');
+          } catch (err) {
+            showToast('Ungültige Backup-Datei');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('modalCancel').addEventListener('click', closeConfirm);
+      document.getElementById('modalOk').addEventListener('click', () => {
+        const cb = modalConfirmCb;
+        closeConfirm();
+        if (cb) cb();
+      });
+    }
+
+    bindEvents();
+    renderCheckinTable();
+    switchTab(state.activeTab || 'workout');
+  </script>
+</body>
+</html>

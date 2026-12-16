@@ -1,0 +1,18 @@
+{
+  "name": "12W Body Recomposition — Gym App",
+  "short_name": "Recomp Plan",
+  "description": "12-Wochen Body-Recomposition Plan (2x Studio + 1x Zuhause + NEAT)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
