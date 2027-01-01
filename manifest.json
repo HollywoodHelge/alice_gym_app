@@ -1,7 +1,7 @@
 {
-  "name": "12W Body Recomposition — Gym App",
-  "short_name": "Recomp Plan",
-  "description": "12-Wochen Body-Recomposition Plan (2x Studio + 1x Zuhause + NEAT)",
+  "name": "Recomp 4er-Split — Gym App",
+  "short_name": "Recomp 4er",
+  "description": "Evidenzbasierter 4er-Split (Upper/Lower, wochentagsunabhängig) + 70-kg Recomp Ernährungs-Guide & Cloud-Sync",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#09090B",

@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <title>12W Body Recomposition — Gym App</title>
+  <title>Recomp 4er-Split — Gym &amp; Ernährungs-App</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -139,6 +139,201 @@
     }
     .top-badge.pending { background: var(--amber-soft); color: var(--amber); }
     .top-badge.done { background: var(--green-soft); color: var(--green); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cloud-pill {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cloud-pill.synced {
+      border-color: color-mix(in srgb, var(--green) 45%, var(--border));
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .cloud-pill.syncing {
+      border-color: color-mix(in srgb, var(--amber) 45%, var(--border));
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .cloud-pill.error {
+      border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .cloud-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cloud-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cloud-box-head strong { font-size: 13px; }
+    .cloud-status-txt {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .cloud-input-row {
+      display: flex;
+      gap: 6px;
+    }
+    .cloud-input {
+      flex: 1;
+      min-width: 0;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 11px;
+      font: 700 13px/1 inherit;
+    }
+    .cloud-input:focus { outline: none; border-color: var(--petrol); }
+
+    /* NUTRITION REFERENCE TAB */
+    .nutri-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nutri-card h2 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nutri-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .macro-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .macro-tile {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .macro-tile.accent {
+      border-color: color-mix(in srgb, var(--petrol) 45%, var(--border));
+      background: var(--petrol-soft);
+    }
+    .macro-tile strong {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .macro-tile.accent strong { color: var(--petrol-soft-text); }
+    .macro-tile span { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .macro-tile small { font-size: 10px; color: var(--text-muted); line-height: 1.3; margin-top: 2px; }
+
+    .meal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .meal-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .meal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .meal-head strong { font-size: 12.5px; color: var(--text); }
+    .meal-kcal {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--petrol-soft);
+      color: var(--petrol-soft-text);
+      white-space: nowrap;
+    }
+    .meal-desc {
+      font-size: 11.5px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .meal-alt {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .whtr-calc-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .whtr-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .whtr-field label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .whtr-result {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .whtr-result.good { border-color: color-mix(in srgb, var(--green) 50%, var(--border)); background: var(--green-soft); color: var(--green); }
+    .whtr-result.warn { border-color: color-mix(in srgb, var(--amber) 50%, var(--border)); background: var(--amber-soft); color: var(--amber); }
 
     .icon-btn {
       width: 34px;
@@ -800,7 +995,7 @@
 
     .bottom-nav {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       height: 54px;
     }
 
@@ -1050,7 +1245,10 @@
           <h1 class="brand-title" id="topDayTitle">A · Po &amp; Beine</h1>
           <span class="top-badge pending" id="topDayBadge">0 / 6</span>
         </div>
-        <button class="icon-btn" id="themeToggle" aria-label="Dark Mode">☀️</button>
+        <div class="topbar-actions">
+          <button class="cloud-pill" id="cloudPillBtn" type="button" title="Cloud-Sync Status">☁️ Lokal</button>
+          <button class="icon-btn" id="themeToggle" aria-label="Dark Mode">☀️</button>
+        </div>
       </div>
       <div class="day-pills" id="dayPills"></div>
     </header>
@@ -1145,36 +1343,6 @@
 
         <div class="compact-list" id="compactList"></div>
 
-        <!-- NUTRITION & SHIFT-WORK GUIDE -->
-        <details class="settings-accordion">
-          <summary>
-            <span>🥗 Ernährung &amp; Schicht-Guide (Body Recomp)</span>
-            <span style="font-size:11px; color:var(--text-muted);">▾</span>
-          </summary>
-          <div class="settings-body">
-            <div class="macro-grid">
-              <div class="macro-box">
-                <strong>125–140 g</strong>
-                <span>Eiweiß / Tag</span>
-              </div>
-              <div class="macro-box">
-                <strong>55–70 g</strong>
-                <span>Fett / Tag</span>
-              </div>
-              <div class="macro-box">
-                <strong>~2.000–2.200</strong>
-                <span>kcal Recomp-Anker</span>
-              </div>
-            </div>
-            <ul class="guide-list">
-              <li><strong>Strategie:</strong> Erhaltungsniveau bis leichtes Defizit (~200 kcal) — keine Crash-Diät! Kohlenhydrate bewusst für Trainingsleistung nutzen.</li>
-              <li><strong>Schichtdienst-Regel:</strong> Immer im <strong>Wochenschnitt</strong> bilanzieren statt nach starrem 24h-Tag. Nach harter Nachtschicht: Einheit verschieben oder Deload-Schalter nutzen.</li>
-              <li><strong>Protein-Quellen (3–4×/Tag):</strong> Skyr, Magerquark, Eier, Hähnchen, Fisch, Tofu, Hülsenfrüchte, Proteinshake / Isoclear.</li>
-              <li><strong>Alltagsbewegung:</strong> 7.000–9.000 Schritte/Tag als entspannte Orientierung passend zu den Schichten.</li>
-            </ul>
-          </div>
-        </details>
-
         <!-- 4-WEEK CHECK-IN TRACKER -->
         <details class="settings-accordion">
           <summary>
@@ -1203,12 +1371,30 @@
         </details>
 
         <!-- SETTINGS & BACKUP -->
-        <details class="settings-accordion">
+        <details class="settings-accordion" id="settingsAccordion">
           <summary>
-            <span>⚙️ Einstellungen, Deload &amp; Backup</span>
+            <span>⚙️ Cloud-Sync, Deload &amp; Backup</span>
             <span style="font-size:11px; color:var(--text-muted);">▾</span>
           </summary>
           <div class="settings-body">
+            <div class="cloud-box">
+              <div class="cloud-box-head">
+                <strong>☁️ Cloud-Sync (überlebt Browser-Reset)</strong>
+                <span class="top-badge pending" id="cloudBadge">Lokal</span>
+              </div>
+              <div class="cloud-status-txt" id="cloudStatusText">
+                Gib einen persönlichen Sync-Code ein (z. B. <code>alice-gym-2027</code>). Alle Gewichte, Haken &amp; Check-ins werden automatisch in Upstash Redis gesichert.
+              </div>
+              <div class="cloud-input-row">
+                <input class="cloud-input" id="cloudCodeInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Dein Sync-Code (z. B. alice-gym-2027)" />
+                <button class="util-btn primary" id="cloudConnectBtn" type="button" style="flex-shrink:0; padding:0 12px;">Verbinden</button>
+              </div>
+              <div class="btn-stack" id="cloudConnectedActions" style="display:none; margin-top:2px;">
+                <button class="util-btn" id="cloudSyncNowBtn" type="button">🔄 Jetzt syncen</button>
+                <button class="util-btn" id="cloudCopyLinkBtn" type="button">🔗 Sync-Link kopieren</button>
+                <button class="util-btn danger full" id="cloudDisconnectBtn" type="button">Cloud-Sync trennen (lokal bleiben)</button>
+              </div>
+            </div>
             <div class="toggle-row">
               <div class="toggle-text">
                 <strong>Deload-Modus (Woche 8 / Schicht-Stress)</strong>
@@ -1244,6 +1430,122 @@
           </div>
         </details>
       </section>
+
+      <!-- TAB 3: NUTRITION REFERENCE BLUEPRINT (KEIN FOOD-TRACKING — REINE TAGES-REFERENZ) -->
+      <section class="view" id="view-nutrition">
+        <div class="nutri-card">
+          <h2>
+            <span>🥗 Tägliches Makro-Ziel (70 kg · Recomp)</span>
+            <span class="mini-tag">Evidenzbasiert</span>
+          </h2>
+          <p class="nutri-sub">
+            Ausgelegt auf gleichzeitigen <strong>Fettabbau + Muskelaufbau</strong> bei 4× Krafttraining/Woche + 7.000–9.000 Schritten (Erhaltungsbedarf ca. 2.050–2.150 kcal → moderates Defizit ~250 kcal). Das eigentliche Tracken läuft in deiner externen Food-App.
+          </p>
+
+          <div class="macro-grid-4">
+            <div class="macro-tile accent">
+              <strong>1.800–1.900 kcal</strong>
+              <span>Tagesziel (Recomp)</span>
+              <small>Kein Crash-Defizit — genug Energie für Progression im Studio</small>
+            </div>
+            <div class="macro-tile accent">
+              <strong>130–145 g</strong>
+              <span>Eiweiß (29–31 %)</span>
+              <small>1,9–2,1 g/kg KG (~2,5–2,8 g/kg FFM) · 3–4× 30–40 g/Tag</small>
+            </div>
+            <div class="macro-tile">
+              <strong>55–65 g</strong>
+              <span>Fette (28–31 %)</span>
+              <small>0,8–0,9 g/kg KG · schützt Hormone &amp; Zyklus (nie &lt; 50 g!)</small>
+            </div>
+            <div class="macro-tile">
+              <strong>170–200 g</strong>
+              <span>Kohlenhydrate (38–42 %)</span>
+              <small>Treibstoff rund ums Training + Regeneration · ≥ 25–30 g Ballaststoffe</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="nutri-card">
+          <h2>
+            <span>📏 Warum WHtR &amp; FFM statt BMI</span>
+            <span class="mini-tag">NICE NG246</span>
+          </h2>
+          <p class="nutri-sub">
+            Der <strong>BMI</strong> unterscheidet nicht zwischen Muskeln und Fett. Die moderne Medizin (u. a. britische <strong>NICE-Leitlinie NG246</strong>) nutzt die <strong>Waist-to-Height-Ratio (WHtR = Taillenumfang ÷ Körpergröße)</strong> als genauesten Alltagswert für Bauchfett &amp; Gesundheit — Ziel: <strong>unter 0,50</strong> (optimal 0,42–0,48). Für den Eiweißbedarf gilt die <strong>fettfreie Masse (FFM)</strong> als Goldstandard (2,3–3,1 g/kg FFM nach Helms/ISSN → bei 70 kg &amp; ~25–30 % KFA exakt 125–150 g/Tag).
+          </p>
+          <div class="whtr-calc-row">
+            <div class="whtr-field">
+              <label for="whtrHeightInput">Körpergröße (cm)</label>
+              <input class="cloud-input" id="whtrHeightInput" type="number" inputmode="decimal" placeholder="z. B. 168" />
+            </div>
+            <div class="whtr-field">
+              <label for="whtrWaistInput">Taille morgens (cm)</label>
+              <input class="cloud-input" id="whtrWaistInput" type="number" inputmode="decimal" placeholder="z. B. 76" />
+            </div>
+          </div>
+          <div class="whtr-result" id="whtrResultBox">
+            Größe &amp; Taillenumfang (mittig zwischen Rippenbogen &amp; Hüftknochen, entspannt ausgeatmet) eingeben → WHtR wird automatisch berechnet &amp; in der Cloud gespeichert.
+          </div>
+        </div>
+
+        <div class="nutri-card">
+          <h2>
+            <span>🍽️ Täglicher Baukasten (~1.840 kcal · ~138 g EW)</span>
+          </h2>
+          <p class="nutri-sub">
+            Jede Mahlzeit liefert <strong>25–40 g hochwertiges Protein</strong> (überschreitet die Leucin-Schwelle von ~2,5 g für maximale Muskelproteinsynthese alle 3–5 Std.).
+          </p>
+          <div class="meal-list">
+            <div class="meal-item">
+              <div class="meal-head">
+                <strong>1 · Frühstück (oder erste Mahlzeit)</strong>
+                <span class="meal-kcal">~460 kcal · 36 g EW</span>
+              </div>
+              <div class="meal-desc">250 g Skyr (0,2 %) + 45 g Haferflocken + 100 g Beeren + 10 g Nüsse/Leinsamen + 15 g Whey/Flavor</div>
+              <div class="meal-alt"><em>Tausch-Option:</em> 2 Scheiben Vollkornbrot + 2 Eier + 100 g Hüttenkäse/Putenbrust + Tomate/Gurke</div>
+            </div>
+
+            <div class="meal-item">
+              <div class="meal-head">
+                <strong>2 · Mittagessen (Haupt-Carbs &amp; Kraft)</strong>
+                <span class="meal-kcal">~560 kcal · 42 g EW</span>
+              </div>
+              <div class="meal-desc">150 g Hähnchenbrust (oder 180 g Tofu/Like Chicken) + 75 g Reis/Pasta/Quinoa (trocken) + 250 g Gemüse + 1 TL Olivenöl</div>
+              <div class="meal-alt"><em>Tausch-Option:</em> 250 g Kartoffeln + 150 g Lachsfilet (dann Öl weglassen) + großer grüner Salat</div>
+            </div>
+
+            <div class="meal-item">
+              <div class="meal-head">
+                <strong>3 · Pre-/Post-Workout Snack</strong>
+                <span class="meal-kcal">~290 kcal · 28 g EW</span>
+              </div>
+              <div class="meal-desc">30 g Whey / Clear Whey (oder 200 g High-Protein Pudding/Quark) + 1 Banane oder 2 Reiswaffeln mit dünn Honig</div>
+              <div class="meal-alt"><em>Timing:</em> 60–90 Min. vor dem Training für Power oder direkt danach</div>
+            </div>
+
+            <div class="meal-item">
+              <div class="meal-head">
+                <strong>4 · Abendessen (Sättigung &amp; Regeneration)</strong>
+                <span class="meal-kcal">~530 kcal · 34 g EW</span>
+              </div>
+              <div class="meal-desc">Rührei aus 3 Eiern + 100 g körniger Frischkäse (light) + 1 Scheibe Vollkornbrot + Ofengemüse oder großer Salat</div>
+              <div class="meal-alt"><em>Tausch-Option:</em> 150 g Garnelen / Weißfisch / mageres Rind + 200 g Süßkartoffel + Brokkoli</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nutri-card">
+          <h2><span>⚡ Die 5 Goldenen Recomp-Regeln</span></h2>
+          <ul class="guide-list">
+            <li><strong>Protein &amp; Kalorien zuerst:</strong> Im <strong>Wochenschnitt</strong> zählen die Werte (bei Schichtdienst oder Restaurantbesuch einfach am nächsten Tag leicht ausgleichen).</li>
+            <li><strong>Flüssigkeit &amp; Elektrolyte:</strong> 2,5–3 L Wasser/ungesüßter Tee täglich (+ 500 ml extra im Training).</li>
+            <li><strong>Sinnvolle Basis-Supplements (optional):</strong> <strong>Kreatin Monohydrat 3–5 g/Tag</strong> (bestuntersuchtes Supplement für Kraft, Muskeln &amp; kognitive Frische; 0,5–1 kg harmloses Zellwasser im Muskel möglich), <strong>Vitamin D3</strong> im Winter, <strong>Omega-3</strong> (falls &lt; 2× Fisch/Woche).</li>
+            <li><strong>Schlaf = Fettverlust-Hebel:</strong> Studien zeigen bei &lt; 6 Std. Schlaf deutlich mehr Muskelverlust statt Fettverlust im Defizit — 7–8 Std. anpeilen.</li>
+            <li><strong>Fortschritt richtig messen:</strong> Nicht auf einzelne Waage-Tage schauen (Zyklus = ±1,5 kg Wasser), sondern alle 4 Wochen <strong>WHtR/Taillenumfang + Kraftwerte</strong> im Check-in vergleichen.</li>
+          </ul>
+        </div>
+      </section>
     </main>
 
     <!-- SLIM DOCKED TIMER + 2-TAB BOTTOM NAV -->
@@ -1269,12 +1571,17 @@
           <span class="bn-icon">📅</span>
           <span class="bn-label">Plan &amp; 12W</span>
         </button>
+        <button class="bnav-btn" data-tab="nutrition" type="button">
+          <span class="bn-icon">🥗</span>
+          <span class="bn-label">Ernährung</span>
+        </button>
       </nav>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'recomp_12w_plan_v1';
+    const STORAGE_KEY = 'alice_recomp_4er_v2_state';
+    const SYNC_CODE_KEY = 'alice_recomp_4er_v2_sync_code';
 
     const EXERCISE_SVGS = {
       "rdl": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1576,85 +1883,198 @@
       <path d="M138 56 L196 56 M188 50 L197 56 L188 62" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="166" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--svg-accent)">7.000–9.000</text>
       <text x="166" y="76" text-anchor="middle" font-size="8" font-weight="700" fill="var(--text-muted)">SCHRITTE · NEAT</text>
+    </svg>`,
+      "hack_squat": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="108" x2="220" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <line x1="56" y1="104" x2="108" y2="20" stroke="var(--svg-equip)" stroke-width="6" stroke-linecap="round"/>
+      <line x1="126" y1="104" x2="162" y2="104" stroke="var(--svg-equip)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="106" cy="36" r="8" fill="var(--svg-body)"/>
+      <path d="M100 44 L86 72 L124 72 L138 102" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="107" cy="70" rx="13" ry="5.5" fill="var(--svg-accent)"/>
+      <path d="M164 46 L146 74 M145 66 L145 75 L153 71" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="182" y="54" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">TIEF &amp; SAUBER</text>
+    </svg>`,
+      "incline_db_press": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="108" x2="220" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <path d="M72 52 L118 82 L152 82" stroke="var(--svg-equip)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="84" y1="68" x2="84" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="142" y1="86" x2="142" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="88" cy="38" r="8" fill="var(--svg-body)"/>
+      <path d="M92 48 L124 72 L158 76 L166 106" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M104 56 L116 24" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
+      <rect x="106" y="16" width="20" height="8" rx="3" fill="var(--svg-accent)"/>
+      <ellipse cx="104" cy="54" rx="10" ry="5" transform="rotate(30 104 54)" fill="var(--svg-accent)"/>
+      <path d="M138 42 L138 18 M133 24 L138 17 L143 24" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="178" y="30" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">OBERE BRUST</text>
+    </svg>`,
+      "military_press": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="108" x2="220" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <circle cx="116" cy="38" r="8" fill="var(--svg-body)"/>
+      <path d="M116 48 L116 78 L110 106 M116 78 L124 106" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M112 52 L116 20" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round"/>
+      <circle cx="116" cy="18" r="9.5" stroke="var(--svg-equip)" stroke-width="3.5" fill="var(--surface)"/>
+      <circle cx="116" cy="49" r="7" fill="var(--svg-accent)"/>
+      <path d="M146 46 L146 18 M141 24 L146 17 L151 24" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="178" y="36" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">SCHULTER</text>
+    </svg>`,
+      "tricep_overhead": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="108" x2="220" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <line x1="56" y1="14" x2="56" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="56" y1="74" x2="112" y2="34" stroke="var(--svg-equip)" stroke-width="2.2" stroke-dasharray="4 3"/>
+      <circle cx="124" cy="36" r="8" fill="var(--svg-body)"/>
+      <path d="M124 46 L118 76 L112 106 M118 76 L132 106" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M122 50 L114 26 L146 22" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="117" cy="36" rx="4.5" ry="10" transform="rotate(-18 117 36)" fill="var(--svg-accent)"/>
+      <path d="M148 22 L172 22 M166 17 L173 22 L166 27" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="174" y="42" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">TRIZEPS LANG</text>
+    </svg>`,
+      "chest_supported_row": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="108" x2="220" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <path d="M128 44 L96 80 L76 80" stroke="var(--svg-equip)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="106" y1="74" x2="106" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="136" cy="34" r="8" fill="var(--svg-body)"/>
+      <path d="M128 42 L94 74 L76 106" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M120 50 L142 64 L118 76" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="114" cy="53" rx="11" ry="5.5" transform="rotate(-42 114 53)" fill="var(--svg-accent)"/>
+      <path d="M150 74 L126 56 M132 55 L125 55 L128 62" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="178" y="42" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">OBERER RÜCKEN</text>
+    </svg>`,
+      "bench_press": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="108" x2="220" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <rect x="64" y="76" width="106" height="10" rx="4" fill="var(--svg-equip)"/>
+      <line x1="78" y1="86" x2="78" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="156" y1="86" x2="156" y2="108" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="80" cy="65" r="8" fill="var(--svg-body)"/>
+      <path d="M90 69 L154 69 L174 88 L174 106" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M108 66 L108 32" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round"/>
+      <line x1="88" y1="30" x2="128" y2="30" stroke="var(--svg-equip)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="108" cy="30" r="11" stroke="var(--svg-accent)" stroke-width="3.5" fill="var(--surface)"/>
+      <ellipse cx="108" cy="67" rx="12" ry="5.5" fill="var(--svg-accent)"/>
+      <path d="M138 50 L138 24 M133 30 L138 23 L143 30" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="176" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">BRUST</text>
+    </svg>`,
+      "reverse_fly": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="108" x2="220" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <circle cx="120" cy="24" r="8.5" fill="var(--svg-body)"/>
+      <path d="M120 35 L120 82" stroke="var(--svg-body)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M114 44 L66 44" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M126 44 L174 44" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="107" cy="44" r="6" fill="var(--svg-accent)"/>
+      <circle cx="133" cy="44" r="6" fill="var(--svg-accent)"/>
+      <path d="M96 62 L66 56 M72 52 L65 56 L71 61" stroke="var(--svg-arrow)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M144 62 L174 56 M168 52 L175 56 L169 61" stroke="var(--svg-arrow)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="120" y="99" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">HINTERE SCHULTER</text>
+    </svg>`,
+      "ez_curl": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="108" x2="220" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <circle cx="110" cy="24" r="8.5" fill="var(--svg-body)"/>
+      <path d="M110 34 L110 74 L104 106 M110 74 L118 106" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M112 42 L116 62 L140 50" stroke="var(--svg-body)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="144" cy="48" r="9" stroke="var(--svg-equip)" stroke-width="3.5" fill="var(--surface)"/>
+      <ellipse cx="117" cy="52" rx="5.5" ry="9" fill="var(--svg-accent)"/>
+      <path d="M148 70 Q156 54 146 34 M142 40 L145 33 L151 38" stroke="var(--svg-arrow)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="176" y="76" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">BIZEPS</text>
+    </svg>`,
+      "calf_raise": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="108" x2="220" y2="108" stroke="var(--border)" stroke-width="2"/>
+      <rect x="92" y="96" width="44" height="12" rx="3" fill="var(--svg-equip)"/>
+      <circle cx="114" cy="20" r="8" fill="var(--svg-body)"/>
+      <path d="M114 30 L114 66 L114 96 L124 96" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="109" cy="82" rx="5.5" ry="11" fill="var(--svg-accent)"/>
+      <path d="M148 88 L148 56 M143 62 L148 55 L153 62" stroke="var(--svg-arrow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="176" y="76" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">1s DEHNUNG</text>
+    </svg>`,
+      "leg_raise": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="48" y1="16" x2="170" y2="16" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="108" cy="36" r="8" fill="var(--svg-body)"/>
+      <path d="M108 18 L108 46 L108 72 L152 62" stroke="var(--svg-body)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="111" cy="60" rx="5.5" ry="10" fill="var(--svg-accent)"/>
+      <path d="M150 92 Q164 78 156 58 M151 64 L156 57 L161 63" stroke="var(--svg-arrow)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="172" y="96" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">BECKEN EINROLLEN</text>
     </svg>`
     };
 
     const DEFAULT_PLAN = [
       {
-        id: 'day_a',
-        short: 'A',
-        mini: 'Po/Beine',
+        id: 'tag_1',
+        short: 'Tag 1',
+        mini: 'UK · Po',
         isMainWorkout: true,
-        title: 'A · Studio: Po & Beine',
-        subtitle: 'Glutes, Hams, Quads & Core (15 Sätze · ~55 Min.)',
+        title: 'Tag 1 · Unterkörper A (Po & Quads)',
+        subtitle: 'Glutes, Quads, Beinbeuger & Core (19 Sätze · ~55 Min.)',
         exercises: [
-          { id: 'a1', svg: 'warmup_lower', cat: 'Warm-up', name: 'Warm-up: Laufband / Stepper + Hüft- & Glute-Aktivierung', sets: 1, deloadSets: 1, target: '5–8 Min. locker', weight: '', noWeight: true, rest: 45, focus: 'Kreislauf, Hüftmobilität & Po-Aktivierung', cue: '5 Min. zügig gehen/Stepper + 2 lockere Sätze Glute Bridges / Monster Walks zur Aktivierung.' },
-          { id: 'a2', svg: 'hip_thrust', cat: 'Po (Hauptübung)', name: 'Hip Thrust (Langhantel od. Maschine)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '40 kg', rest: 120, focus: 'Gluteus Maximus (Hauptreiz)', cue: 'Schulterblätter an der Bank, Kinn leicht zur Brust, oben 1 Sek. voll anspannen – kein Hohlkreuz!' },
-          { id: 'a3', svg: 'rdl', cat: 'Hintere Kette', name: 'Romanian Deadlift / RDL (LH od. KH)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '2 × 12 kg', rest: 120, focus: 'Hamstrings, Glutes, unterer Rücken', cue: 'Rücken gerade, Gewicht eng am Bein führen, Hüfte weit zurückschieben bis starke Dehnung im Beinbeuger.' },
-          { id: 'a4', svg: 'leg_press', cat: 'Beine / Quads', name: 'Beinpresse (Füße mittel-hoch)', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '60 kg', rest: 90, focus: 'Quadrizeps & Glutes', cue: 'Kontrolliert tief absenken ohne dass der untere Rücken abhebt, Knie oben nicht komplett durchdrücken.' },
-          { id: 'a5', svg: 'abduction', cat: 'Po Seite', name: 'Abduktionsmaschine (leicht vorgelehnt)', sets: 3, deloadSets: 2, repRange: '12–15', target: '3 × 12–15', weight: '35 kg', rest: 60, focus: 'Gluteus Medius (obere/seitl. Po-Form)', cue: 'Oberkörper leicht nach vorne lehnen, kontrolliert nach außen drücken & kurz halten – kein Schwung.' },
-          { id: 'a6', svg: 'cable_crunch', cat: 'Bauch (Progressiv)', name: 'Cable Crunches od. Beinheben im Stütz', sets: 3, deloadSets: 2, repRange: '10–15', target: '3 × 10–15', weight: '20 kg', rest: 60, focus: 'Gerader Bauchmuskel (progressiv ladbar)', cue: 'Hüfte ruhig halten und Wirbelsäule aktiv einrollen – deutlich effektiver für Bauchmuskeln als nur Halten.' }
+          { id: 't1_w', svg: 'warmup_lower', cat: 'Warm-up', name: 'Warm-up: Laufband / Stepper + Hüft- & Glute-Aktivierung', sets: 1, deloadSets: 1, target: '5–8 Min. locker', weight: '', noWeight: true, rest: 45, focus: 'Kreislauf, Hüftmobilität & Po-Aktivierung', cue: '5 Min. lockeres Gehen/Stepper + 2 leichte Sätze Glute Bridges / Beinpendel vor den schweren Sätzen.' },
+          { id: 't1_1', svg: 'hack_squat', cat: 'Beine & Po', name: 'Kniebeugen (Langhantel od. Hackenschmidt)', sets: 3, deloadSets: 2, repRange: '6–8', target: '3 × 6–8', weight: '40 kg', rest: 120, focus: 'Quadrizeps & Glutes (tiefe Dehnung)', cue: 'Kontrolliert tief absenken (Knie sauber über Fußspitzen), voller Bewegungsradius ohne Rundrücken.' },
+          { id: 't1_2', svg: 'hip_thrust', cat: 'Po (Hauptreiz)', name: 'Hip Thrust (Langhantel od. Maschine)', sets: 4, deloadSets: 2, repRange: '8–10', target: '4 × 8–10', weight: '50 kg', rest: 120, focus: 'Gluteus Maximus (Peak-Kontraktion)', cue: 'Schulterblätter an der Bank, Kinn leicht zur Brust, oben 1 Sek. voll anspannen — kein Hohlkreuz!' },
+          { id: 't1_3', svg: 'lunges', cat: 'Unilateral', name: 'Bulgarische Split Squats od. Reverse Lunges (KH)', sets: 3, deloadSets: 2, repRange: '8–10 je Bein', target: '3 × 8–10 je Bein', weight: '2 × 8 kg', rest: 90, focus: 'Glutes & Quadrizeps (Symmetrie)', cue: 'Oberkörper leicht nach vorne neigen (mehr Po-Fokus), langsam absenken und über die vordere Ferse drücken.' },
+          { id: 't1_4', svg: 'leg_curl', cat: 'Beinrückseite', name: 'Beinbeuger sitzend (Leg Curls)', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '30 kg', rest: 75, focus: 'Hamstrings (Kniebeugung — ergänzt RDL perfekt)', cue: 'Sitzend schlägt liegend: Oberschenkel fest fixieren, Fersen kräftig zurückziehen und langsam vorlassen.' },
+          { id: 't1_5', svg: 'abduction', cat: 'Oberer Po', name: 'Hüftabduktion (Maschine, leicht vorgelehnt)', sets: 3, deloadSets: 2, repRange: '12–15', target: '3 × 12–15', weight: '35 kg', rest: 60, focus: 'Gluteus Medius (seitliche/obere Po-Kontur)', cue: 'Oberkörper leicht vorbeugen, kontrolliert nach außen drücken und außen kurz halten — ohne Schwung.' },
+          { id: 't1_6', svg: 'cable_crunch', cat: 'Bauch (Progressiv)', name: 'Kabel-Crunches (knien am Seilzug)', sets: 3, deloadSets: 2, repRange: '10–15', target: '3 × 10–15', weight: '20 kg', rest: 60, focus: 'Gerader Bauchmuskel (progressiv ladbar)', cue: 'Hüfte komplett ruhig halten und aktiv die Rippen Richtung Becken einrollen — schlägt 100 Boden-Crunches.' }
         ]
       },
       {
-        id: 'day_b',
-        short: 'B',
-        mini: 'Zuhause',
+        id: 'tag_2',
+        short: 'Tag 2',
+        mini: 'OK · Push',
         isMainWorkout: true,
-        title: 'B · Zuhause: Po, Haltung & Core',
-        subtitle: 'Unilateral, Haltung & Core (16 Sätze · ~35 Min.)',
+        title: 'Tag 2 · Oberkörper A (Push & Lat-Fokus)',
+        subtitle: 'Brust, Schultern, Lat & Trizeps (18 Sätze · ~50 Min.)',
         exercises: [
-          { id: 'b1', svg: 'mobility', cat: 'Warm-up', name: 'Warm-up: 5 Min. Mobilisieren (Hüfte, Schultern, Squats)', sets: 1, deloadSets: 1, target: '5 Min. locker', weight: '', noWeight: true, rest: 30, focus: 'Gelenkmobilität & Puls', cue: 'Armkreisen, Hüftöffner und 15 langsame Körpergewichts-Kniebeugen zum Warmwerden.' },
-          { id: 'b2', svg: 'glute_bridge_sl', cat: 'Po (Unilateral)', name: 'Single-Leg Hip Thrust / Elevated Glute Bridge', sets: 3, deloadSets: 2, repRange: '10–12 je Bein', target: '3 × 10–12 je Bein', weight: 'Eigengewicht', rest: 60, focus: 'Glutes (hohe Spannung ohne Studio)', cue: 'Schulterblätter an Couch/Bettkante, ein Bein anheben, langsam absenken & oben 1 Sek. anspannen. Ab W5 gern Rucksack/KH auf Hüfte.' },
-          { id: 'b3', svg: 'lunges', cat: 'Beine & Po', name: 'Bulgarian Split Squats od. Reverse Lunges', sets: 3, deloadSets: 2, repRange: '10 je Bein', target: '3 × 10 je Bein', weight: 'Eigengewicht', rest: 75, focus: 'Quads, Glutes & Stabilität', cue: 'Kontrolliert tief gehen (3 Sek. abwärts), über die vordere Ferse hochdrücken. Ab Woche 5 mit Rucksack oder KH steigern.' },
-          { id: 'b4', svg: 'incline_pushup', cat: 'Oberkörper Push', name: 'Erhöhte Liegestütze (Tisch / Bettkante)', sets: 3, deloadSets: 2, repRange: '8–12', target: '3 × 8–12', weight: '', noWeight: true, rest: 60, focus: 'Brust, Schultern, Trizeps & Core', cue: 'Besser als Knie-Liegestütze: volle Körperspannung, Ellenbogen ~45° eng. Wenn 12 leicht sind → tiefere Kante wählen.' },
-          { id: 'b5', svg: 'band_pull_apart', cat: 'Rücken & Haltung', name: 'Band Pull-Aparts od. Tür-/Handtuch-Rudern', sets: 3, deloadSets: 2, repRange: '15', target: '3 × 15', weight: '', noWeight: true, rest: 45, focus: 'Oberer Rücken & hintere Schulter (2. Reiz)', cue: 'Ohne Band: stabiles Handtuch um Türklinke/Pfosten legen und eng zur Brust rudern. Schulterblätter aktiv zusammenziehen.' },
-          { id: 'b6', svg: 'dead_bug', cat: 'Tiefer Core', name: 'Dead Bug (langsam & kontrolliert)', sets: 2, deloadSets: 1, repRange: '10 je Seite', target: '2 × 10 je Seite', weight: '', noWeight: true, rest: 45, focus: 'Tiefer Rumpf (Transversus)', cue: 'Unteren Rücken durchgehend fest in die Matte drücken, Arm und gegenseitiges Bein langsam ausstrecken.' },
-          { id: 'b7', svg: 'side_plank', cat: 'Seitl. Core', name: 'Side Plank', sets: 2, deloadSets: 1, repRange: '30 Sek. je Seite', target: '2 × 30 Sek. je Seite', weight: '', noWeight: true, rest: 45, focus: 'Seitliche Bauchmuskeln & Hüftstabilität', cue: 'Ellenbogen direkt unter der Schulter, Hüfte sauber nach oben drücken, gerade Körperlinie halten.' }
+          { id: 't2_w', svg: 'warmup_run_shoulder', cat: 'Warm-up', name: 'Warm-up: Rudern / Laufen + Band Pull-Aparts', sets: 1, deloadSets: 1, target: '5–8 Min. locker', weight: '', noWeight: true, rest: 45, focus: 'Puls & Schulter-Stabilität', cue: '5 Min. locker rudern/gehen + 2 leichte Sätze Schulterkreisen / Außenrotation vor dem Drücken.' },
+          { id: 't2_1', svg: 'incline_db_press', cat: 'Obere Brust', name: 'Schrägbankdrücken (Kurzhantel od. Maschine)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '2 × 10 kg', rest: 105, focus: 'Obere Brust, vordere Schulter & Trizeps', cue: 'Bank ~30°, Schulterblätter fest in die Bank, kontrolliert tief in die Dehnung und sauber hochdrücken.' },
+          { id: 't2_2', svg: 'lat_pulldown', cat: 'Rücken Breite', name: 'Latzug (breit od. schulterbreit neutral)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '30 kg', rest: 90, focus: 'Latissimus (schmale Taillen-Optik), Bizeps', cue: 'Brust stolz, Ellenbogen senkrecht Richtung Hüfte ziehen, oben voll aushängen für maximale Dehnung.' },
+          { id: 't2_3', svg: 'military_press', cat: 'Schultern', name: 'Schulterdrücken (Kurzhantel od. Maschine)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '2 × 8 kg', rest: 90, focus: 'Vordere & seitliche Schulter, Trizeps', cue: 'Ellenbogen leicht vor der Körperlinie (~30°), Rumpf fest anspannen — kein Hohlkreuz beim Drücken.' },
+          { id: 't2_4', svg: 'seated_row', cat: 'Rücken Mitte', name: 'Rudern am Kabelzug (enger Griff)', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '30 kg', rest: 90, focus: 'Mittlerer Rücken, Trapez & aufrechte Haltung', cue: 'Aufrecht sitzen, Schulterblätter vorne sauber dehnen und hinten bewusst zusammenziehen.' },
+          { id: 't2_5', svg: 'db_lat_raise', cat: 'Seitl. Schulter', name: 'Seitheben (Kurzhantel od. Kabel)', sets: 3, deloadSets: 2, repRange: '12–15', target: '3 × 12–15', weight: '2 × 5 kg', rest: 60, focus: 'Mittlere Schulter (ersetzt redundantes Frontheben)', cue: 'Arme leicht vor dem Körper (~20°), kontrolliert bis Schulterhöhe heben und langsam ablassen.' },
+          { id: 't2_6', svg: 'tricep_overhead', cat: 'Trizeps (Dehnung)', name: 'Trizeps Überkopf-Strecken (Kabel / Seil)', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '15 kg', rest: 60, focus: 'Langer Trizepskopf (höchster Hypertrophie-Reiz)', cue: 'Studien zeigen: Überkopf-Dehnung baut deutlich mehr Trizeps auf als Pushdowns allein — Oberarme fixiert halten.' }
         ]
       },
       {
-        id: 'day_c',
-        short: 'C',
-        mini: 'Upper/Po',
+        id: 'tag_3',
+        short: 'Tag 3',
+        mini: 'UK · Hams',
         isMainWorkout: true,
-        title: 'C · Studio: Rücken, Schultern & Po',
-        subtitle: 'Rücken, Schultern, 2. Quad-Reiz & Po (21 Sätze · ~55 Min.)',
+        title: 'Tag 3 · Unterkörper B (Hinge & Po-Fokus)',
+        subtitle: 'Hamstrings, Glutes, Quads, Waden & Core (18 Sätze · ~50 Min.)',
         exercises: [
-          { id: 'c1', svg: 'warmup_run_shoulder', cat: 'Warm-up', name: 'Warm-up: Rudern / Laufen + Band Pull-Aparts', sets: 1, deloadSets: 1, target: '5–8 Min. locker', weight: '', noWeight: true, rest: 45, focus: 'Puls & Schulter-Aktivierung', cue: '5 Min. locker rudern/laufen + 2 lockere Sätze Schulter-Aktivierung vor dem Oberkörper-Training.' },
-          { id: 'c2', svg: 'lat_pulldown', cat: 'Rücken Breite', name: 'Lat Pulldown (schulterbreit / leicht weit)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '30 kg', rest: 90, focus: 'Latissimus (schmale Taillen-Optik), Bizeps', cue: 'Brust stolz, Ellenbogen senkrecht nach unten zur Hüfte ziehen, oben voll in die Dehnung gehen.' },
-          { id: 'c3', svg: 'seated_row', cat: 'Rücken Mitte', name: 'Rudern am Kabel (enger Griff)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '30 kg', rest: 90, focus: 'Mittlerer Rücken, Trapez, Haltung', cue: 'Aufrecht bleiben, Schulterblätter vorne sauber dehnen und hinten kräftig zusammenziehen.' },
-          { id: 'c4', svg: 'leg_press', cat: '2. Quad-Reiz', name: 'Beinpresse (eng/tief) od. Goblet Squat', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '50 kg', rest: 90, focus: 'Quadrizeps (2. Wochenreiz) & Glutes', cue: 'Füße etwas tiefer & enger auf der Platte (oder tiefe Goblet Squats mit KH) – schließt die Quad-Lücke!' },
-          { id: 'c5', svg: 'leg_curl', cat: 'Hamstrings', name: 'Beinbeuger sitzend (Leg Curls)', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '30 kg', rest: 75, focus: 'Beinbizeps (sitzend = maximaler Wachstumsreiz)', cue: 'Sitzend schlägt liegend: Oberschenkel fest unter dem Polster fixieren, Fersen kräftig zurückziehen & langsam vor.' },
-          { id: 'c6', svg: 'chest_press_2', cat: 'Brust', name: 'Brustpresse (Maschine)', sets: 2, deloadSets: 1, repRange: '10–12', target: '2 × 10–12', weight: '20 kg', rest: 75, focus: 'Brust, vordere Schulter & Trizeps', cue: 'Schulterblätter ins Polster drücken, Griffe auf Brusthöhe, sauber kontrolliert absenken.' },
-          { id: 'c7', svg: 'db_lat_raise', cat: 'Äußere Schulter', name: 'Kurzhantel-Seitheben', sets: 3, deloadSets: 2, repRange: '12–15', target: '3 × 12–15', weight: '2 × 4 kg', rest: 60, focus: 'Seitliche Schulter (athletische Silhouette)', cue: 'Arme leicht vor der Körperlinie (~20°) ohne Schwung bis Schulterhöhe anheben, langsam ablassen.' },
-          { id: 'c8', svg: 'face_pulls', cat: 'Haltung / Schulter', name: 'Face Pulls am Seilzug', sets: 2, deloadSets: 1, repRange: '15', target: '2 × 15', weight: '15 kg', rest: 60, focus: 'Hintere Schulter & Rotatoren (Haltung!)', cue: 'Seil Richtung Stirn ziehen und Daumen nach hinten rotieren – Goldstandard für aufrechte Haltung.' },
-          { id: 'c9', svg: 'cable_kickback', cat: 'Po Isolation', name: 'Cable Glute Kickbacks', sets: 2, deloadSets: 1, repRange: '12–15 je Bein', target: '2 × 12–15 je Bein', weight: '10 kg', rest: 60, focus: 'Gluteus Maximus (Finisher)', cue: 'Leicht vorlehnen, Fußschlaufe am tiefen Kabel, Bein kontrolliert nach hinten strecken – null Hohlkreuz.' }
+          { id: 't3_w', svg: 'warmup_lower', cat: 'Warm-up', name: 'Warm-up: Laufband / Stepper + Hüftmobilisation', sets: 1, deloadSets: 1, target: '5–8 Min. locker', weight: '', noWeight: true, rest: 45, focus: 'Hüftbeuger, Hamstrings & Rumpfspannung', cue: '5 Min. locker einlaufen + 2 leichte Aufwärmsätze RDL nur mit der Stange oder leichten Hanteln.' },
+          { id: 't3_1', svg: 'rdl', cat: 'Hintere Kette', name: 'Rumänisches Kreuzheben / RDL (LH od. KH)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '2 × 14 kg', rest: 120, focus: 'Hamstrings, Glutes & unterer Rücken', cue: 'Rücken neutral, Gewicht eng am Bein führen, Hüfte maximal zurückschieben bis tiefe Dehnung im Beinbeuger.' },
+          { id: 't3_2', svg: 'leg_press', cat: 'Beine & Po', name: 'Beinpresse (weiter/hoher Stand) od. Sumo-Squat', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '65 kg', rest: 105, focus: 'Glutes, Adduktoren & Quadrizeps (2. Wochenreiz)', cue: 'Füße etwas höher und weiter setzen, tief und kontrolliert absenken — unterer Rücken bleibt fest im Polster.' },
+          { id: 't3_3', svg: 'lunges', cat: 'Po & Balance', name: 'Step-ups auf die Hantelbank (Kurzhantel)', sets: 3, deloadSets: 2, repRange: '10 je Bein', target: '3 × 10 je Bein', weight: '2 × 6 kg', rest: 75, focus: 'Glutes & einbeinige Stabilität', cue: 'Aktiv über das obere Bein hochdrücken (nicht mit dem unteren abstoßen!) und langsam 2–3 Sek. absenken.' },
+          { id: 't3_4', svg: 'cable_kickback', cat: 'Po Isolation', name: 'Cable Glute Kickbacks', sets: 3, deloadSets: 2, repRange: '12–15 je Bein', target: '3 × 12–15 je Bein', weight: '10 kg', rest: 60, focus: 'Gluteus Maximus (gezielte Endkontraktion)', cue: 'Oberkörper leicht vorlehnen, Hüfte bleibt gerade, Bein kontrolliert nach hinten-oben strecken — null Hohlkreuz.' },
+          { id: 't3_5', svg: 'calf_raise', cat: 'Waden', name: 'Wadenheben (stehend od. in der Beinpresse)', sets: 3, deloadSets: 2, repRange: '12–15', target: '3 × 12–15', weight: '40 kg', rest: 60, focus: 'Waden (gestrecktes Knie = bester Reiz)', cue: 'Unten 1–2 Sek. in der vollen Dehnung pausieren (kein Wippen!), dann explosiv ganz hochdrücken.' },
+          { id: 't3_6', svg: 'leg_raise', cat: 'Unterer Bauch', name: 'Beinheben (hängend / Stütz) od. Dead Bugs', sets: 3, deloadSets: 2, repRange: '10–15', target: '3 × 10–15', weight: '', noWeight: true, rest: 60, focus: 'Bauchmuskulatur & Hüftstabilität', cue: 'Becken am höchsten Punkt aktiv leicht nach oben einrollen statt nur die Beine zu schwingen.' }
         ]
       },
       {
-        id: 'day_aktiv',
-        short: 'AKTIV',
-        mini: 'Schritte',
-        isMainWorkout: false,
-        title: 'Aktiv · NEAT & Regeneration',
-        subtitle: 'Spaziergang, Schritte & Schicht-Erholung',
+        id: 'tag_4',
+        short: 'Tag 4',
+        mini: 'OK · Pull',
+        isMainWorkout: true,
+        title: 'Tag 4 · Oberkörper B (Pull, Haltung & Arme)',
+        subtitle: 'Rücken, Brust, Schulter-Kontur, Bizeps & Core (20 Sätze · ~55 Min.)',
         exercises: [
-          { id: 'n1', svg: 'walk_neat', cat: 'Alltagsbewegung', name: 'Spaziergang / 7.000–9.000 Schritte', sets: 1, deloadSets: 1, target: '7.000–9.000 Schritte', weight: '', noWeight: true, rest: 0, focus: 'Kalorienverbrauch (NEAT) & Stressabbau', cue: 'Perfekt zwischen den Studio-Tagen oder nach einer anstrengenden Nachtschicht statt erzwungenem Krafttraining.' },
-          { id: 'n2', svg: 'mobility', cat: 'Regeneration', name: 'Mobility & Dehnen (10–15 Min.)', sets: 1, deloadSets: 1, target: '10–15 Min. locker', weight: '', noWeight: true, rest: 0, focus: 'Hüfte, BWS & Erholung', cue: 'Hüftbeuger öffnen, Brustwirbelsäule mobilisieren, tief durchatmen – Konstanz schlägt Perfektion.' }
+          { id: 't4_w', svg: 'warmup_run_shoulder', cat: 'Warm-up', name: 'Warm-up: Rudern / Laufen + Schulter-Mobilisation', sets: 1, deloadSets: 1, target: '5–8 Min. locker', weight: '', noWeight: true, rest: 45, focus: 'Kreislauf & Schulterblätter aktivieren', cue: '5 Min. locker einrudern + 2 lockere Sätze Scapula-Pulls / Band Pull-Aparts.' },
+          { id: 't4_1', svg: 'chest_supported_row', cat: 'Rücken Dicke', name: 'Brustgestütztes Rudern od. Langhantelrudern', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '30 kg', rest: 105, focus: 'Oberer & mittlerer Rücken (entlastet unteren Rücken)', cue: 'Brust fest am Polster (oder stabil vorgebeugt), Ellenbogen kraftvoll nach hinten ziehen, 1 Sek. halten.' },
+          { id: 't4_2', svg: 'bench_press', cat: 'Brust (2. Reiz)', name: 'Bankdrücken (Kurzhantel od. Brustpresse)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '2 × 10 kg', rest: 105, focus: 'Brust & Trizeps (volle ROM statt Floor Press!)', cue: 'Volle Dehnung unten für echten Muskelreiz — Ellenbogen ca. 45° zum Körper, sauber nach oben drücken.' },
+          { id: 't4_3', svg: 'lat_pulldown', cat: 'Lat (2. Reiz)', name: 'Latzug eng (Unter- od. Parallelgriff)', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '30 kg', rest: 90, focus: 'Unterer Latissimus & Bizeps', cue: 'Enge Griffführung erlaubt maximale Lat-Dehnung oben und sauberen Zug zur oberen Brust.' },
+          { id: 't4_4', svg: 'reverse_fly', cat: 'Hintere Schulter', name: 'Reverse Flys od. Face Pulls (Kabel/Maschine)', sets: 3, deloadSets: 2, repRange: '12–15', target: '3 × 12–15', weight: '15 kg', rest: 60, focus: 'Hintere Schulter & Rotatoren (Haltung!)', cue: 'Kontrolliert nach hinten öffnen ohne Schwung — Schlüsselübung gegen nach vorne fallende Schultern.' },
+          { id: 't4_5', svg: 'db_lat_raise', cat: 'Seitl. Schulter', name: 'Seitheben (Kabel od. Kurzhantel)', sets: 3, deloadSets: 2, repRange: '12–15', target: '3 × 12–15', weight: '2 × 5 kg', rest: 60, focus: 'Seitliche Schulter (2. Wochenreiz für V-Kontur)', cue: 'Gern am tiefen Kabel (konstante Spannung in der Dehnung) — kontrolliert und sauber bis Schulterhöhe.' },
+          { id: 't4_6', svg: 'ez_curl', cat: 'Arme / Bizeps', name: 'Bizepscurls (SZ/KH) od. Hammer Curls', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '2 × 6 kg', rest: 60, focus: 'Bizeps & Brachialis (genug Volumen nach 4 Rücken-Übungen)', cue: 'Ellenbogen ruhig am Körper fixiert, voll strecken und kontrolliert beugen — kein Schwung aus dem Rücken.' },
+          { id: 't4_7', svg: 'side_plank', cat: 'Anti-Rotation Core', name: 'Side Plank (od. Pallof Press am Kabel)', sets: 2, deloadSets: 1, repRange: '30–40 Sek. je Seite', target: '2 × 30–40 Sek. je Seite', weight: '', noWeight: true, rest: 45, focus: 'Seitliche Rumpfmuskulatur & Wirbelsäulenschutz', cue: 'Gerade Linie von Kopf bis Fuß, Hüfte stabil oben halten — deutlich wirbelsäulenschonender als Russian Twists.' }
         ]
       }
     ];
 
     const CHECKIN_METRICS = [
       { id: 'weight', label: 'Gewicht Ø (kg)', ph: '70,0' },
-      { id: 'waist', label: 'Bauch (cm)', ph: 'cm' },
+      { id: 'waist', label: 'Taille (cm)', ph: 'cm' },
+      { id: 'whtr', label: 'WHtR (<0,50)', ph: '0,45' },
       { id: 'hip', label: 'Hüfte (cm)', ph: 'cm' },
-      { id: 'thigh', label: 'Obersch. (cm)', ph: 'cm' },
       { id: 'hip_thrust', label: 'Hip Thrust (kg)', ph: 'kg' },
+      { id: 'squat', label: 'Kniebeuge (kg)', ph: 'kg' },
       { id: 'rdl', label: 'RDL (kg)', ph: 'kg' },
-      { id: 'leg_press', label: 'Beinpresse (kg)', ph: 'kg' },
-      { id: 'row', label: 'Rudern (kg)', ph: 'kg' }
+      { id: 'lat', label: 'Latzug (kg)', ph: 'kg' }
     ];
     const CHECKIN_COLS = ['w0', 'w4', 'w8', 'w12'];
 
@@ -1701,6 +2121,9 @@
         darkMode: true,
         autoTimer: true,
         deloadMode: false,
+        updatedAt: 0,
+        heightCm: '',
+        waistCm: '',
         weights,
         notes,
         setsDone,
@@ -1732,11 +2155,14 @@
         ...parsed,
         activeDayIndex: safeDay,
         activeExerciseByDay: safeExByDay,
-        activeTab: parsed.activeTab === 'overview' ? 'overview' : 'workout',
+        activeTab: (parsed.activeTab === 'overview' || parsed.activeTab === 'nutrition') ? parsed.activeTab : 'workout',
         currentWeek: safeWeek,
         darkMode: parsed.darkMode !== undefined ? Boolean(parsed.darkMode) : true,
         autoTimer: parsed.autoTimer !== undefined ? Boolean(parsed.autoTimer) : true,
         deloadMode: Boolean(parsed.deloadMode),
+        updatedAt: Number(parsed.updatedAt) || 0,
+        heightCm: parsed.heightCm !== undefined ? String(parsed.heightCm) : '',
+        waistCm: parsed.waistCm !== undefined ? String(parsed.waistCm) : '',
         weights: { ...base.weights, ...(parsed.weights || {}) },
         notes: { ...base.notes, ...(parsed.notes || {}) },
         setsDone: mergedSetsDone,
@@ -1744,11 +2170,30 @@
       };
     }
 
+    function hasMeaningfulProgress(st) {
+      if (!st) return false;
+      if ((Number(st.currentWeek) || 1) > 1 || st.deloadMode) return true;
+      if (st.heightCm || st.waistCm) return true;
+      if (st.checkins && Object.values(st.checkins).some(v => String(v || '').trim().length > 0)) return true;
+      for (const day of DEFAULT_PLAN) {
+        for (const ex of day.exercises) {
+          if (st.weights && st.weights[ex.id] && st.weights[ex.id] !== ex.weight) return true;
+          if (st.notes && String(st.notes[ex.id] || '').trim().length > 0) return true;
+          if (st.setsDone && Array.isArray(st.setsDone[ex.id]) && st.setsDone[ex.id].some(Boolean)) return true;
+        }
+      }
+      return false;
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createInitialState();
-        return normalizeState(JSON.parse(raw));
+        const norm = normalizeState(JSON.parse(raw));
+        if (!norm.updatedAt && hasMeaningfulProgress(norm)) {
+          norm.updatedAt = 1;
+        }
+        return norm;
       } catch (e) {
         return createInitialState();
       }
@@ -1757,8 +2202,311 @@
     let state = loadState();
     let noteOpen = false;
 
-    function saveState() {
+    /* ================= CLOUD SYNC ENGINE (VERCEL + UPSTASH REDIS) ================= */
+    const SYNC_CODE_RE = /^[a-z0-9][a-z0-9_-]{3,47}$/;
+    let syncCode = '';
+    let cloudSyncState = 'idle';
+    let cloudStatusDetail = '';
+    let cloudPendingPush = false;
+    let cloudPushTimer = null;
+    let cloudSyncInFlight = false;
+    let lastCloudSyncAt = 0;
+
+    function normalizeSyncCode(raw) {
+      return String(raw || '').trim().toLowerCase().replace(/\s+/g, '-');
+    }
+
+    function readInitialSyncCode() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fromQuery = normalizeSyncCode(params.get('sync') || '');
+        if (SYNC_CODE_RE.test(fromQuery)) {
+          localStorage.setItem(SYNC_CODE_KEY, fromQuery);
+          return fromQuery;
+        }
+      } catch (e) {}
+      try {
+        const saved = normalizeSyncCode(localStorage.getItem(SYNC_CODE_KEY) || '');
+        if (SYNC_CODE_RE.test(saved)) return saved;
+      } catch (e) {}
+      return '';
+    }
+
+    syncCode = readInitialSyncCode();
+
+    function renderCloudUi() {
+      const pill = document.getElementById('cloudPillBtn');
+      const badge = document.getElementById('cloudBadge');
+      const txt = document.getElementById('cloudStatusText');
+      const inp = document.getElementById('cloudCodeInput');
+      const connBtn = document.getElementById('cloudConnectBtn');
+      const actions = document.getElementById('cloudConnectedActions');
+      if (!pill || !badge || !txt) return;
+
+      if (inp && document.activeElement !== inp && syncCode && !inp.value) {
+        inp.value = syncCode;
+      }
+      if (actions) actions.style.display = syncCode ? 'grid' : 'none';
+      if (connBtn) connBtn.textContent = syncCode ? 'Wechseln' : 'Verbinden';
+
+      pill.classList.remove('synced', 'syncing', 'error');
+      badge.classList.remove('done', 'pending');
+
+      if (!syncCode) {
+        pill.textContent = '☁️ Lokal';
+        badge.classList.add('pending');
+        badge.textContent = 'Lokal';
+        txt.innerHTML = 'Gib einen persönlichen Sync-Code ein (z. B. <code>alice-gym-2027</code>). Alle Gewichte, Haken &amp; Check-ins überleben danach jeden Browser-Reset.';
+        return;
+      }
+
+      const timeStr = lastCloudSyncAt
+        ? new Date(lastCloudSyncAt).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })
+        : '';
+
+      if (cloudSyncState === 'syncing') {
+        pill.classList.add('syncing');
+        pill.textContent = '⏳ Sync...';
+        badge.classList.add('pending');
+        badge.textContent = 'Synct...';
+        txt.textContent = `Synchronisiere Code „${syncCode}“...`;
+      } else if (cloudSyncState === 'synced') {
+        pill.classList.add('synced');
+        pill.textContent = '☁️ Gespeichert';
+        badge.classList.add('done');
+        badge.textContent = 'Aktiv';
+        txt.textContent = `Verbunden mit „${syncCode}“${timeStr ? ` · zuletzt gesichert um ${timeStr} Uhr` : ''}. Alle Änderungen werden automatisch in der Cloud gesichert.`;
+      } else if (cloudSyncState === 'offline') {
+        pill.classList.add('syncing');
+        pill.textContent = '📴 Offline';
+        badge.classList.add('pending');
+        badge.textContent = 'Offline';
+        txt.textContent = `Offline im Studio — Änderungen sind lokal sicher gespeichert und werden bei Netz automatisch unter „${syncCode}“ hochgeladen.`;
+      } else if (cloudSyncState === 'unconfigured') {
+        pill.classList.add('error');
+        pill.textContent = '⚙️ Redis fehlt';
+        badge.classList.add('pending');
+        badge.textContent = 'Setup nötig';
+        txt.textContent = cloudStatusDetail || 'Upstash Redis ist in Vercel noch nicht verknüpft (Vercel → Projekt → Storage → Connect upstash-kv-orange-field & Redeploy).';
+      } else if (cloudSyncState === 'error') {
+        pill.classList.add('error');
+        pill.textContent = '⚠️ Sync-Fehler';
+        badge.classList.add('pending');
+        badge.textContent = 'Fehler';
+        txt.textContent = cloudStatusDetail || 'Cloud gerade nicht erreichbar — lokal gespeichert, nächster Versuch folgt automatisch.';
+      } else {
+        pill.textContent = '☁️ Bereit';
+        badge.classList.add('pending');
+        badge.textContent = 'Verbunden';
+        txt.textContent = `Code „${syncCode}“ gespeichert — Sync bereit.`;
+      }
+    }
+
+    function renderWhtrWidget() {
+      const hInp = document.getElementById('whtrHeightInput');
+      const wInp = document.getElementById('whtrWaistInput');
+      const resBox = document.getElementById('whtrResultBox');
+      if (!hInp || !wInp || !resBox) return;
+      if (document.activeElement !== hInp) hInp.value = state.heightCm || '';
+      if (document.activeElement !== wInp) wInp.value = state.waistCm || '';
+
+      const h = parseFloat(String(state.heightCm || '').replace(',', '.'));
+      const w = parseFloat(String(state.waistCm || '').replace(',', '.'));
+      resBox.classList.remove('good', 'warn');
+
+      if (!h || !w || h < 120 || h > 220 || w < 45 || w > 160) {
+        resBox.innerHTML = 'Größe &amp; Taillenumfang (mittig zwischen Rippenbogen &amp; Hüftknochen, entspannt ausgeatmet) eingeben → WHtR wird automatisch berechnet &amp; in der Cloud gespeichert.';
+        return;
+      }
+
+      const ratio = w / h;
+      const ratioStr = ratio.toFixed(2).replace('.', ',');
+      const targetMaxCm = Math.floor(h * 0.495);
+      if (ratio < 0.50) {
+        resBox.classList.add('good');
+        resBox.innerHTML = `<strong>WHtR: ${ratioStr} (Optimal · &lt; 0,50)</strong> — Gesundes Verhältnis nach NICE-Leitlinie NG246. Zielbereich für sportliche Recomp: 0,42–0,48.`;
+      } else if (ratio < 0.60) {
+        resBox.classList.add('warn');
+        resBox.innerHTML = `<strong>WHtR: ${ratioStr} (Leicht erhöht · Ziel &lt; 0,50)</strong> — Ab ≤ ${targetMaxCm} cm Taille bist du im optimalen grünen Bereich. Genau dafür ist das sanfte 250-kcal-Recomp-Defizit ideal.`;
+      } else {
+        resBox.classList.add('warn');
+        resBox.innerHTML = `<strong>WHtR: ${ratioStr} (Erhöht · Ziel &lt; 0,50)</strong> — Fokus auf Bauchfettabbau Richtung ≤ ${targetMaxCm} cm über moderates Defizit, 130–145 g Eiweiß &amp; 4× Krafttraining.`;
+      }
+    }
+
+    function saveState({ touch = true, sync = true } = {}) {
+      if (touch) {
+        state.updatedAt = Date.now();
+      }
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (sync && syncCode && state.updatedAt > 0) {
+        cloudPendingPush = true;
+        scheduleCloudPush();
+      }
+    }
+
+    function scheduleCloudPush(delayMs = 650) {
+      if (!syncCode) return;
+      if (!navigator.onLine) {
+        cloudSyncState = 'offline';
+        renderCloudUi();
+        return;
+      }
+      clearTimeout(cloudPushTimer);
+      cloudPushTimer = setTimeout(() => { pushToCloud({ silent: true }); }, delayMs);
+    }
+
+    async function pushToCloud({ silent = true, force = false } = {}) {
+      if (!syncCode || cloudSyncInFlight) return false;
+      if (!navigator.onLine) {
+        cloudSyncState = 'offline';
+        renderCloudUi();
+        return false;
+      }
+      if (!force && (!state.updatedAt || state.updatedAt <= 0)) return false;
+
+      cloudSyncInFlight = true;
+      cloudSyncState = 'syncing';
+      renderCloudUi();
+
+      try {
+        const res = await fetch('/api/progress', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: syncCode, state, force }),
+          cache: 'no-store'
+        });
+
+        if (res.status === 503) {
+          const data = await res.json().catch(() => ({}));
+          cloudSyncState = 'unconfigured';
+          cloudStatusDetail = data.error || '';
+          renderCloudUi();
+          return false;
+        }
+
+        if (res.status === 409) {
+          const data = await res.json().catch(() => ({}));
+          if (data && data.state) {
+            state = normalizeState(data.state);
+            saveState({ touch: false, sync: false });
+            cloudPendingPush = false;
+            lastCloudSyncAt = Date.now();
+            cloudSyncState = 'synced';
+            renderCheckinTable();
+            renderWhtrWidget();
+            renderAll();
+            renderCloudUi();
+            if (!silent) showToast('☁️ Neueren Cloud-Stand übernommen');
+            return true;
+          }
+        }
+
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && data.updatedAt) {
+          state.updatedAt = data.updatedAt;
+          saveState({ touch: false, sync: false });
+        }
+        cloudPendingPush = false;
+        lastCloudSyncAt = Date.now();
+        cloudSyncState = 'synced';
+        cloudStatusDetail = '';
+        renderCloudUi();
+        if (!silent) showToast('☁️ In Cloud gesichert');
+        return true;
+      } catch (err) {
+        cloudSyncState = navigator.onLine ? 'error' : 'offline';
+        cloudStatusDetail = navigator.onLine ? 'Verbindung fehlgeschlagen — lokal gespeichert.' : '';
+        renderCloudUi();
+        return false;
+      } finally {
+        cloudSyncInFlight = false;
+      }
+    }
+
+    async function syncWithCloud({ silent = true, isExplicitConnect = false } = {}) {
+      if (!syncCode || cloudSyncInFlight) return false;
+      if (!navigator.onLine) {
+        cloudSyncState = 'offline';
+        renderCloudUi();
+        if (!silent) showToast('Offline — Sync folgt sobald Netz da ist');
+        return false;
+      }
+
+      cloudSyncInFlight = true;
+      cloudSyncState = 'syncing';
+      renderCloudUi();
+
+      try {
+        const res = await fetch(`/api/progress?code=${encodeURIComponent(syncCode)}`, { cache: 'no-store' });
+        if (res.status === 503) {
+          const data = await res.json().catch(() => ({}));
+          cloudSyncState = 'unconfigured';
+          cloudStatusDetail = data.error || '';
+          renderCloudUi();
+          if (!silent) showToast('Bitte erst Upstash Redis in Vercel verknüpfen');
+          return false;
+        }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        const localTs = Number(state.updatedAt) || 0;
+        const remoteTs = data.found ? (Number(data.updatedAt || data.state?.updatedAt) || 0) : 0;
+
+        if (data.found && data.state && (localTs === 0 || remoteTs > localTs)) {
+          state = normalizeState(data.state);
+          if (!state.updatedAt) state.updatedAt = remoteTs || Date.now();
+          saveState({ touch: false, sync: false });
+          cloudPendingPush = false;
+          lastCloudSyncAt = Date.now();
+          cloudSyncState = 'synced';
+          renderCheckinTable();
+          renderWhtrWidget();
+          renderAll();
+          renderCloudUi();
+          showToast('☁️ Fortschritt aus Cloud geladen');
+          return true;
+        }
+
+        cloudSyncInFlight = false;
+
+        if ((!data.found && (localTs > 0 || hasMeaningfulProgress(state))) || (localTs > remoteTs && localTs > 0)) {
+          if (localTs <= 1) state.updatedAt = Date.now();
+          const ok = await pushToCloud({ silent: true, force: !data.found });
+          if (ok && (!silent || isExplicitConnect)) {
+            showToast(data.found ? '☁️ Lokalen Stand in Cloud gesichert' : '☁️ Cloud-Backup neu angelegt');
+          }
+          return ok;
+        }
+
+        lastCloudSyncAt = Date.now();
+        cloudSyncState = 'synced';
+        cloudPendingPush = false;
+        renderCloudUi();
+        if (!silent || isExplicitConnect) showToast('☁️ Cloud-Sync aktiv (Stand aktuell)');
+        return true;
+      } catch (err) {
+        cloudSyncState = navigator.onLine ? 'error' : 'offline';
+        cloudStatusDetail = navigator.onLine ? 'Cloud-Abruf fehlgeschlagen — offline weiter nutzbar.' : '';
+        renderCloudUi();
+        if (!silent) showToast('Cloud gerade nicht erreichbar');
+        return false;
+      } finally {
+        cloudSyncInFlight = false;
+      }
+    }
+
+    function flushCloudOnLeave() {
+      if (!syncCode || !cloudPendingPush || !navigator.onLine || !state.updatedAt) return;
+      try {
+        fetch('/api/progress', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: syncCode, state }),
+          keepalive: true
+        });
+      } catch (e) {}
     }
 
     function getActiveSetsSlice(ex) {
@@ -2258,15 +3006,16 @@
       });
     }
 
-    function switchTab(tabName) {
+    function switchTab(tabName, { persist = true } = {}) {
       state.activeTab = tabName;
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById('view-' + tabName).classList.add('active');
       document.querySelectorAll('.bnav-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.tab === tabName);
       });
-      saveState();
+      if (persist) saveState({ touch: false, sync: false });
       renderAll();
+      if (tabName === 'nutrition') renderWhtrWidget();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -2501,6 +3250,97 @@
         e.target.value = '';
       });
 
+      // WHtR Calculator Inputs (Nutrition Tab)
+      document.getElementById('whtrHeightInput').addEventListener('input', (e) => {
+        state.heightCm = e.target.value;
+        saveState();
+        renderWhtrWidget();
+      });
+      document.getElementById('whtrWaistInput').addEventListener('input', (e) => {
+        state.waistCm = e.target.value;
+        saveState();
+        renderWhtrWidget();
+      });
+
+      // Cloud-Sync Controls
+      document.getElementById('cloudPillBtn').addEventListener('click', () => {
+        switchTab('overview');
+        const acc = document.getElementById('settingsAccordion');
+        if (acc) {
+          acc.open = true;
+          setTimeout(() => acc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        }
+      });
+
+      document.getElementById('cloudConnectBtn').addEventListener('click', () => {
+        const code = normalizeSyncCode(document.getElementById('cloudCodeInput').value);
+        if (!SYNC_CODE_RE.test(code)) {
+          showToast('Code: 4–48 Zeichen (a–z, 0–9, - oder _)');
+          return;
+        }
+        syncCode = code;
+        try { localStorage.setItem(SYNC_CODE_KEY, code); } catch (e) {}
+        document.getElementById('cloudCodeInput').value = code;
+        syncWithCloud({ silent: false, isExplicitConnect: true });
+      });
+
+      document.getElementById('cloudCodeInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('cloudConnectBtn').click();
+        }
+      });
+
+      document.getElementById('cloudSyncNowBtn').addEventListener('click', () => {
+        if (!syncCode) return;
+        if (cloudPendingPush) pushToCloud({ silent: false });
+        else syncWithCloud({ silent: false });
+      });
+
+      document.getElementById('cloudCopyLinkBtn').addEventListener('click', async () => {
+        if (!syncCode) return;
+        const link = `${window.location.origin}/?sync=${encodeURIComponent(syncCode)}`;
+        try {
+          await navigator.clipboard.writeText(link);
+          showToast('Sync-Link kopiert — als Lesezeichen speichern 🔗');
+        } catch (e) {
+          window.prompt('Sync-Link kopieren:', link);
+        }
+      });
+
+      document.getElementById('cloudDisconnectBtn').addEventListener('click', () => {
+        openConfirm('Cloud-Sync trennen?', 'Dein lokaler Stand bleibt auf diesem Gerät erhalten. In der Cloud bleibt dein letzter Stand unter dem Code gespeichert.', () => {
+          syncCode = '';
+          cloudPendingPush = false;
+          cloudSyncState = 'idle';
+          lastCloudSyncAt = 0;
+          try { localStorage.removeItem(SYNC_CODE_KEY); } catch (e) {}
+          document.getElementById('cloudCodeInput').value = '';
+          renderCloudUi();
+          showToast('Cloud-Sync getrennt');
+        });
+      });
+
+      window.addEventListener('online', () => {
+        if (!syncCode) return;
+        if (cloudPendingPush) pushToCloud({ silent: true });
+        else syncWithCloud({ silent: true });
+      });
+      window.addEventListener('offline', () => {
+        if (!syncCode) return;
+        cloudSyncState = 'offline';
+        renderCloudUi();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          flushCloudOnLeave();
+        } else if (document.visibilityState === 'visible' && syncCode && navigator.onLine) {
+          if (cloudPendingPush) pushToCloud({ silent: true });
+          else syncWithCloud({ silent: true });
+        }
+      });
+      window.addEventListener('pagehide', flushCloudOnLeave);
+
       document.getElementById('modalCancel').addEventListener('click', closeConfirm);
       document.getElementById('modalOk').addEventListener('click', () => {
         const cb = modalConfirmCb;
@@ -2511,7 +3351,12 @@
 
     bindEvents();
     renderCheckinTable();
-    switchTab(state.activeTab || 'workout');
+    renderWhtrWidget();
+    switchTab(state.activeTab || 'workout', { persist: false });
+    renderCloudUi();
+    if (syncCode) {
+      syncWithCloud({ silent: true });
+    }
   </script>
 </body>
 </html>
