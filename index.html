@@ -1991,6 +1991,42 @@
       <ellipse cx="111" cy="60" rx="5.5" ry="10" fill="var(--svg-accent)"/>
       <path d="M150 92 Q164 78 156 58 M151 64 L156 57 L161 63" stroke="var(--svg-arrow)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="172" y="96" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">BECKEN EINROLLEN</text>
+    </svg>`,
+      "crunch": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="24" y1="100" x2="216" y2="100" stroke="var(--border)" stroke-width="2.5"/>
+      <circle cx="70" cy="64" r="8" fill="var(--svg-body)"/>
+      <path d="M78 72 Q100 94 134 94 L162 66 L186 96" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M84 74 L68 58" stroke="var(--svg-equip)" stroke-width="4.5" stroke-linecap="round"/>
+      <ellipse cx="108" cy="86" rx="14" ry="5.5" transform="rotate(14 108 86)" fill="var(--svg-accent)"/>
+      <path d="M56 54 Q70 40 90 46 M84 41 L91 46 L84 51" stroke="var(--svg-arrow)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="148" y="28" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">RIPPEN ZUM BECKEN EINROLLEN</text>
+    </svg>`,
+      "plank": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="24" y1="100" x2="216" y2="100" stroke="var(--border)" stroke-width="2.5"/>
+      <circle cx="56" cy="56" r="8" fill="var(--svg-body)"/>
+      <path d="M72 64 L72 96 L48 96" stroke="var(--svg-body)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M68 62 L192 94" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round"/>
+      <ellipse cx="122" cy="77" rx="18" ry="5.5" transform="rotate(14 122 77)" fill="var(--svg-accent)"/>
+      <path d="M122 54 L122 36 M116 42 L122 35 L128 42" stroke="var(--svg-arrow)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="150" y="28" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">PO &amp; BAUCH FEST · GERADE LINIE</text>
+    </svg>`,
+      "reverse_crunch": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="24" y1="100" x2="216" y2="100" stroke="var(--border)" stroke-width="2.5"/>
+      <circle cx="58" cy="86" r="8" fill="var(--svg-body)"/>
+      <path d="M68 92 L124 92 Q144 86 146 66 L124 46 L154 44" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="126" cy="82" rx="14" ry="5.5" transform="rotate(-18 126 82)" fill="var(--svg-accent)"/>
+      <path d="M164 78 Q170 54 152 40 M158 39 L150 40 L153 47" stroke="var(--svg-arrow)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="128" y="24" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">BECKEN KONTROLLIERT ABHEBEN</text>
+    </svg>`,
+      "bicycle_crunch": `<svg viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="24" y1="100" x2="216" y2="100" stroke="var(--border)" stroke-width="2.5"/>
+      <circle cx="66" cy="68" r="8" fill="var(--svg-body)"/>
+      <path d="M74 74 Q98 92 132 92 L192 80" stroke="var(--svg-body)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M132 92 L114 62 L138 58" stroke="var(--svg-equip)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M84 74 L108 62" stroke="var(--svg-equip)" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="108" cy="84" rx="15" ry="5.5" transform="rotate(8 108 84)" fill="var(--svg-accent)"/>
+      <path d="M88 48 Q106 42 120 52 M114 46 L121 53 L112 54" stroke="var(--svg-arrow)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="132" y="26" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--svg-accent)">LANGSAM &amp; KONTROLLIERT ROTIEREN</text>
     </svg>`
     };
 
@@ -2000,8 +2036,8 @@
         short: 'Tag 1',
         mini: 'UK · Po',
         isMainWorkout: true,
-        title: 'Tag 1 · Unterkörper A (Po & Quads)',
-        subtitle: 'Glutes, Quads, Beinbeuger & Core (19 Sätze · ~55 Min.)',
+        title: 'Tag 1 · Unterkörper A (Po, Quads & Bauch)',
+        subtitle: 'Glutes, Quads, Beinbeuger & 2× Bauch (21 Sätze · ~55 Min.)',
         exercises: [
           { id: 't1_w', svg: 'warmup_lower', cat: 'Warm-up', name: 'Warm-up: Laufband / Stepper + Hüft- & Glute-Aktivierung', sets: 1, deloadSets: 1, target: '5–8 Min. locker', weight: '', noWeight: true, rest: 45, focus: 'Kreislauf, Hüftmobilität & Po-Aktivierung', cue: '5 Min. lockeres Gehen/Stepper + 2 leichte Sätze Glute Bridges / Beinpendel vor den schweren Sätzen.' },
           { id: 't1_1', svg: 'hack_squat', cat: 'Beine & Po', name: 'Kniebeugen (Langhantel od. Hackenschmidt)', sets: 3, deloadSets: 2, repRange: '6–8', target: '3 × 6–8', weight: '40 kg', rest: 120, focus: 'Quadrizeps & Glutes (tiefe Dehnung)', cue: 'Kontrolliert tief absenken (Knie sauber über Fußspitzen), voller Bewegungsradius ohne Rundrücken.' },
@@ -2009,7 +2045,8 @@
           { id: 't1_3', svg: 'lunges', cat: 'Unilateral', name: 'Bulgarische Split Squats od. Reverse Lunges (KH)', sets: 3, deloadSets: 2, repRange: '8–10 je Bein', target: '3 × 8–10 je Bein', weight: '2 × 8 kg', rest: 90, focus: 'Glutes & Quadrizeps (Symmetrie)', cue: 'Oberkörper leicht nach vorne neigen (mehr Po-Fokus), langsam absenken und über die vordere Ferse drücken.' },
           { id: 't1_4', svg: 'leg_curl', cat: 'Beinrückseite', name: 'Beinbeuger sitzend (Leg Curls)', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '30 kg', rest: 75, focus: 'Hamstrings (Kniebeugung — ergänzt RDL perfekt)', cue: 'Sitzend schlägt liegend: Oberschenkel fest fixieren, Fersen kräftig zurückziehen und langsam vorlassen.' },
           { id: 't1_5', svg: 'abduction', cat: 'Oberer Po', name: 'Hüftabduktion (Maschine, leicht vorgelehnt)', sets: 3, deloadSets: 2, repRange: '12–15', target: '3 × 12–15', weight: '35 kg', rest: 60, focus: 'Gluteus Medius (seitliche/obere Po-Kontur)', cue: 'Oberkörper leicht vorbeugen, kontrolliert nach außen drücken und außen kurz halten — ohne Schwung.' },
-          { id: 't1_6', svg: 'cable_crunch', cat: 'Bauch (Progressiv)', name: 'Kabel-Crunches (knien am Seilzug)', sets: 3, deloadSets: 2, repRange: '10–15', target: '3 × 10–15', weight: '20 kg', rest: 60, focus: 'Gerader Bauchmuskel (progressiv ladbar)', cue: 'Hüfte komplett ruhig halten und aktiv die Rippen Richtung Becken einrollen — schlägt 100 Boden-Crunches.' }
+          { id: 't1_abs1', svg: 'crunch', cat: 'Bauch · Eigengewicht', name: 'Crunches (langsam & kontrolliert, Matte)', sets: 3, deloadSets: 2, repRange: '15', target: '3 × 15', weight: '', noWeight: true, rest: 45, focus: 'Gerader Bauchmuskel (oberer Fokus)', cue: 'Ausatmen beim Einrollen, Schulterblätter sauber vom Boden lösen, 1 Sek. oben anspannen — nicht am Nacken ziehen.' },
+          { id: 't1_abs2', svg: 'plank', cat: 'Bauch · Eigengewicht', name: 'Unterarm-Plank', sets: 2, deloadSets: 1, repRange: '40–60 Sek.', target: '2 × 40–60 Sek.', weight: '', noWeight: true, rest: 45, focus: 'Tiefer Core (Transversus) & Rumpfstabilität', cue: 'Ellenbogen unter den Schultern, Po & Bauch aktiv anspannen (Becken leicht einrollen) — kein Durchhängen.' }
         ]
       },
       {
@@ -2017,8 +2054,8 @@
         short: 'Tag 2',
         mini: 'OK · Push',
         isMainWorkout: true,
-        title: 'Tag 2 · Oberkörper A (Push & Lat-Fokus)',
-        subtitle: 'Brust, Schultern, Lat & Trizeps (18 Sätze · ~50 Min.)',
+        title: 'Tag 2 · Oberkörper A (Push, Lat & Bauch)',
+        subtitle: 'Brust, Schultern, Lat, Trizeps & 2× Bauch (23 Sätze · ~55 Min.)',
         exercises: [
           { id: 't2_w', svg: 'warmup_run_shoulder', cat: 'Warm-up', name: 'Warm-up: Rudern / Laufen + Band Pull-Aparts', sets: 1, deloadSets: 1, target: '5–8 Min. locker', weight: '', noWeight: true, rest: 45, focus: 'Puls & Schulter-Stabilität', cue: '5 Min. locker rudern/gehen + 2 leichte Sätze Schulterkreisen / Außenrotation vor dem Drücken.' },
           { id: 't2_1', svg: 'incline_db_press', cat: 'Obere Brust', name: 'Schrägbankdrücken (Kurzhantel od. Maschine)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '2 × 10 kg', rest: 105, focus: 'Obere Brust, vordere Schulter & Trizeps', cue: 'Bank ~30°, Schulterblätter fest in die Bank, kontrolliert tief in die Dehnung und sauber hochdrücken.' },
@@ -2026,7 +2063,9 @@
           { id: 't2_3', svg: 'military_press', cat: 'Schultern', name: 'Schulterdrücken (Kurzhantel od. Maschine)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '2 × 8 kg', rest: 90, focus: 'Vordere & seitliche Schulter, Trizeps', cue: 'Ellenbogen leicht vor der Körperlinie (~30°), Rumpf fest anspannen — kein Hohlkreuz beim Drücken.' },
           { id: 't2_4', svg: 'seated_row', cat: 'Rücken Mitte', name: 'Rudern am Kabelzug (enger Griff)', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '30 kg', rest: 90, focus: 'Mittlerer Rücken, Trapez & aufrechte Haltung', cue: 'Aufrecht sitzen, Schulterblätter vorne sauber dehnen und hinten bewusst zusammenziehen.' },
           { id: 't2_5', svg: 'db_lat_raise', cat: 'Seitl. Schulter', name: 'Seitheben (Kurzhantel od. Kabel)', sets: 3, deloadSets: 2, repRange: '12–15', target: '3 × 12–15', weight: '2 × 5 kg', rest: 60, focus: 'Mittlere Schulter (ersetzt redundantes Frontheben)', cue: 'Arme leicht vor dem Körper (~20°), kontrolliert bis Schulterhöhe heben und langsam ablassen.' },
-          { id: 't2_6', svg: 'tricep_overhead', cat: 'Trizeps (Dehnung)', name: 'Trizeps Überkopf-Strecken (Kabel / Seil)', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '15 kg', rest: 60, focus: 'Langer Trizepskopf (höchster Hypertrophie-Reiz)', cue: 'Studien zeigen: Überkopf-Dehnung baut deutlich mehr Trizeps auf als Pushdowns allein — Oberarme fixiert halten.' }
+          { id: 't2_6', svg: 'tricep_overhead', cat: 'Trizeps (Dehnung)', name: 'Trizeps Überkopf-Strecken (Kabel / Seil)', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '15 kg', rest: 60, focus: 'Langer Trizepskopf (höchster Hypertrophie-Reiz)', cue: 'Studien zeigen: Überkopf-Dehnung baut deutlich mehr Trizeps auf als Pushdowns allein — Oberarme fixiert halten.' },
+          { id: 't2_abs1', svg: 'reverse_crunch', cat: 'Bauch · Eigengewicht', name: 'Reverse Crunches (auf der Matte)', sets: 3, deloadSets: 2, repRange: '12–15', target: '3 × 12–15', weight: '', noWeight: true, rest: 45, focus: 'Unterer Bauch & Becken-Einrollen', cue: 'Beine leicht gebeugt, Becken langsam und ohne Schwung nach oben einrollen und kontrolliert wieder absenken.' },
+          { id: 't2_abs2', svg: 'side_plank', cat: 'Bauch · Eigengewicht', name: 'Side Plank (Unterarm-Seitstütz)', sets: 2, deloadSets: 1, repRange: '30–40 Sek. je Seite', target: '2 × 30–40 Sek. je Seite', weight: '', noWeight: true, rest: 45, focus: 'Seitliche Bauchmuskulatur (Obliques) & Hüftstabilität', cue: 'Ellenbogen direkt unter der Schulter, Hüfte sauber nach oben drücken, gerade Körperlinie halten.' }
         ]
       },
       {
@@ -2034,16 +2073,16 @@
         short: 'Tag 3',
         mini: 'UK · Hams',
         isMainWorkout: true,
-        title: 'Tag 3 · Unterkörper B (Hinge & Po-Fokus)',
-        subtitle: 'Hamstrings, Glutes, Quads, Waden & Core (18 Sätze · ~50 Min.)',
+        title: 'Tag 3 · Unterkörper B (Hinge, Po & Bauch)',
+        subtitle: 'Hamstrings, Glutes, Quads & 2× Bauch (17 Sätze · ~48 Min.)',
         exercises: [
           { id: 't3_w', svg: 'warmup_lower', cat: 'Warm-up', name: 'Warm-up: Laufband / Stepper + Hüftmobilisation', sets: 1, deloadSets: 1, target: '5–8 Min. locker', weight: '', noWeight: true, rest: 45, focus: 'Hüftbeuger, Hamstrings & Rumpfspannung', cue: '5 Min. locker einlaufen + 2 leichte Aufwärmsätze RDL nur mit der Stange oder leichten Hanteln.' },
           { id: 't3_1', svg: 'rdl', cat: 'Hintere Kette', name: 'Rumänisches Kreuzheben / RDL (LH od. KH)', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '2 × 14 kg', rest: 120, focus: 'Hamstrings, Glutes & unterer Rücken', cue: 'Rücken neutral, Gewicht eng am Bein führen, Hüfte maximal zurückschieben bis tiefe Dehnung im Beinbeuger.' },
           { id: 't3_2', svg: 'leg_press', cat: 'Beine & Po', name: 'Beinpresse (weiter/hoher Stand) od. Sumo-Squat', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '65 kg', rest: 105, focus: 'Glutes, Adduktoren & Quadrizeps (2. Wochenreiz)', cue: 'Füße etwas höher und weiter setzen, tief und kontrolliert absenken — unterer Rücken bleibt fest im Polster.' },
           { id: 't3_3', svg: 'lunges', cat: 'Po & Balance', name: 'Step-ups auf die Hantelbank (Kurzhantel)', sets: 3, deloadSets: 2, repRange: '10 je Bein', target: '3 × 10 je Bein', weight: '2 × 6 kg', rest: 75, focus: 'Glutes & einbeinige Stabilität', cue: 'Aktiv über das obere Bein hochdrücken (nicht mit dem unteren abstoßen!) und langsam 2–3 Sek. absenken.' },
           { id: 't3_4', svg: 'cable_kickback', cat: 'Po Isolation', name: 'Cable Glute Kickbacks', sets: 3, deloadSets: 2, repRange: '12–15 je Bein', target: '3 × 12–15 je Bein', weight: '10 kg', rest: 60, focus: 'Gluteus Maximus (gezielte Endkontraktion)', cue: 'Oberkörper leicht vorlehnen, Hüfte bleibt gerade, Bein kontrolliert nach hinten-oben strecken — null Hohlkreuz.' },
-          { id: 't3_5', svg: 'calf_raise', cat: 'Waden', name: 'Wadenheben (stehend od. in der Beinpresse)', sets: 3, deloadSets: 2, repRange: '12–15', target: '3 × 12–15', weight: '40 kg', rest: 60, focus: 'Waden (gestrecktes Knie = bester Reiz)', cue: 'Unten 1–2 Sek. in der vollen Dehnung pausieren (kein Wippen!), dann explosiv ganz hochdrücken.' },
-          { id: 't3_6', svg: 'leg_raise', cat: 'Unterer Bauch', name: 'Beinheben (hängend / Stütz) od. Dead Bugs', sets: 3, deloadSets: 2, repRange: '10–15', target: '3 × 10–15', weight: '', noWeight: true, rest: 60, focus: 'Bauchmuskulatur & Hüftstabilität', cue: 'Becken am höchsten Punkt aktiv leicht nach oben einrollen statt nur die Beine zu schwingen.' }
+          { id: 't3_abs1', svg: 'dead_bug', cat: 'Bauch · Eigengewicht', name: 'Dead Bugs (langsam & kontrolliert)', sets: 3, deloadSets: 2, repRange: '10–12 je Seite', target: '3 × 10–12 je Seite', weight: '', noWeight: true, rest: 45, focus: 'Tiefer Core (Transversus) & Lendenwirbel-Stabilität', cue: 'Unteren Rücken durchgehend fest in die Matte drücken, Arm und gegenseitiges Bein langsam strecken und zurückführen.' },
+          { id: 't3_abs2', svg: 'bicycle_crunch', cat: 'Bauch · Eigengewicht', name: 'Bicycle Crunches (langsam & kontrolliert)', sets: 2, deloadSets: 1, repRange: '16–20 gesamt', target: '2 × 16–20 gesamt', weight: '', noWeight: true, rest: 45, focus: 'Schräge & gerade Bauchmuskulatur', cue: 'Schulter (nicht nur den Ellenbogen) bewusst Richtung gegenüberliegendes Knie drehen — langsam statt hektisch!' }
         ]
       },
       {
@@ -2051,8 +2090,8 @@
         short: 'Tag 4',
         mini: 'OK · Pull',
         isMainWorkout: true,
-        title: 'Tag 4 · Oberkörper B (Pull, Haltung & Arme)',
-        subtitle: 'Rücken, Brust, Schulter-Kontur, Bizeps & Core (20 Sätze · ~55 Min.)',
+        title: 'Tag 4 · Oberkörper B (Pull, Arme & Bauch)',
+        subtitle: 'Rücken, Brust, Schultern, Bizeps & 2× Bauch (23 Sätze · ~55 Min.)',
         exercises: [
           { id: 't4_w', svg: 'warmup_run_shoulder', cat: 'Warm-up', name: 'Warm-up: Rudern / Laufen + Schulter-Mobilisation', sets: 1, deloadSets: 1, target: '5–8 Min. locker', weight: '', noWeight: true, rest: 45, focus: 'Kreislauf & Schulterblätter aktivieren', cue: '5 Min. locker einrudern + 2 lockere Sätze Scapula-Pulls / Band Pull-Aparts.' },
           { id: 't4_1', svg: 'chest_supported_row', cat: 'Rücken Dicke', name: 'Brustgestütztes Rudern od. Langhantelrudern', sets: 3, deloadSets: 2, repRange: '8–10', target: '3 × 8–10', weight: '30 kg', rest: 105, focus: 'Oberer & mittlerer Rücken (entlastet unteren Rücken)', cue: 'Brust fest am Polster (oder stabil vorgebeugt), Ellenbogen kraftvoll nach hinten ziehen, 1 Sek. halten.' },
@@ -2061,7 +2100,8 @@
           { id: 't4_4', svg: 'reverse_fly', cat: 'Hintere Schulter', name: 'Reverse Flys od. Face Pulls (Kabel/Maschine)', sets: 3, deloadSets: 2, repRange: '12–15', target: '3 × 12–15', weight: '15 kg', rest: 60, focus: 'Hintere Schulter & Rotatoren (Haltung!)', cue: 'Kontrolliert nach hinten öffnen ohne Schwung — Schlüsselübung gegen nach vorne fallende Schultern.' },
           { id: 't4_5', svg: 'db_lat_raise', cat: 'Seitl. Schulter', name: 'Seitheben (Kabel od. Kurzhantel)', sets: 3, deloadSets: 2, repRange: '12–15', target: '3 × 12–15', weight: '2 × 5 kg', rest: 60, focus: 'Seitliche Schulter (2. Wochenreiz für V-Kontur)', cue: 'Gern am tiefen Kabel (konstante Spannung in der Dehnung) — kontrolliert und sauber bis Schulterhöhe.' },
           { id: 't4_6', svg: 'ez_curl', cat: 'Arme / Bizeps', name: 'Bizepscurls (SZ/KH) od. Hammer Curls', sets: 3, deloadSets: 2, repRange: '10–12', target: '3 × 10–12', weight: '2 × 6 kg', rest: 60, focus: 'Bizeps & Brachialis (genug Volumen nach 4 Rücken-Übungen)', cue: 'Ellenbogen ruhig am Körper fixiert, voll strecken und kontrolliert beugen — kein Schwung aus dem Rücken.' },
-          { id: 't4_7', svg: 'side_plank', cat: 'Anti-Rotation Core', name: 'Side Plank (od. Pallof Press am Kabel)', sets: 2, deloadSets: 1, repRange: '30–40 Sek. je Seite', target: '2 × 30–40 Sek. je Seite', weight: '', noWeight: true, rest: 45, focus: 'Seitliche Rumpfmuskulatur & Wirbelsäulenschutz', cue: 'Gerade Linie von Kopf bis Fuß, Hüfte stabil oben halten — deutlich wirbelsäulenschonender als Russian Twists.' }
+          { id: 't4_abs1', svg: 'leg_raise', cat: 'Bauch · Eigengewicht', name: 'Beinheben (Stütz, hängend od. liegend)', sets: 3, deloadSets: 2, repRange: '10–15', target: '3 × 10–15', weight: '', noWeight: true, rest: 45, focus: 'Unterer & gerader Bauchmuskel', cue: 'Becken am höchsten Punkt aktiv leicht nach oben einrollen statt nur die Beine zu schwingen.' },
+          { id: 't4_abs2', svg: 'side_plank', cat: 'Bauch · Eigengewicht', name: 'Side Plank (Unterarm-Seitstütz)', sets: 2, deloadSets: 1, repRange: '30–40 Sek. je Seite', target: '2 × 30–40 Sek. je Seite', weight: '', noWeight: true, rest: 45, focus: 'Seitliche Rumpfmuskulatur & Wirbelsäulenschutz', cue: 'Gerade Linie von Kopf bis Fuß, Hüfte stabil oben halten — deutlich wirbelsäulenschonender als Russian Twists.' }
         ]
       }
     ];
