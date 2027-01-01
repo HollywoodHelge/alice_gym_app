@@ -36,7 +36,10 @@
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
+      --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
       --svg-body: #141417;
       --svg-equip: #7A7A86;
       --svg-accent: #E63B00;
@@ -93,15 +96,15 @@
       padding-bottom: calc(134px + var(--safe-bottom));
     }
 
-    /* SLIM TOP BAR */
+    /* SLIM TOP BAR (iPhone Safe-Area / Dynamic Island ready) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: color-mix(in srgb, var(--bg) 94%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding: 10px 14px 8px;
+      background: color-mix(in srgb, var(--bg) 96%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: calc(12px + var(--safe-top)) calc(14px + var(--safe-right)) 8px calc(14px + var(--safe-left));
       border-bottom: 1px solid var(--border);
     }
 
@@ -114,6 +117,7 @@
     }
 
     .topbar-title-wrap {
+      flex: 1;
       min-width: 0;
       display: flex;
       align-items: center;
@@ -1027,9 +1031,11 @@
     /* TOAST & MODALS */
     .toast {
       position: fixed;
-      top: 14px;
+      top: calc(14px + var(--safe-top));
       left: 50%;
-      transform: translateX(-50%) translateY(-80px);
+      transform: translateX(-50%) translateY(calc(-120px - var(--safe-top)));
+      opacity: 0;
+      pointer-events: none;
       background: #141417;
       color: #F4F4F0;
       border: 1px solid #FF4D00;
@@ -1039,10 +1045,10 @@
       font-weight: 700;
       z-index: 100;
       box-shadow: 0 10px 24px rgba(0,0,0,0.25);
-      transition: transform 0.22s ease;
+      transition: transform 0.22s ease, opacity 0.22s ease;
       white-space: nowrap;
     }
-    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
     .modal-backdrop {
       position: fixed;
@@ -1050,7 +1056,7 @@
       background: rgba(0,0,0,0.6);
       display: none;
       place-items: center;
-      padding: 18px;
+      padding: calc(18px + var(--safe-top)) 18px calc(18px + var(--safe-bottom));
       z-index: 90;
     }
     .modal-backdrop.open { display: grid; }
